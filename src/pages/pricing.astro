@@ -1,0 +1,661 @@
+---
+import Base from "../layouts/Base.astro";
+
+const title = "料金プラン | Outdoor-Cast 完全無料アウトドア気象判定";
+const description = "Outdoor-Castは登録不要・完全無料。全18アクティビティ特化の気象スコアリング、全国スポット検索、GPSマイピン、現場実況がすべて0円・広告なしで利用可能です。";
+const appUrl = "https://outdoor-cast.pages.dev/";
+---
+
+<Base
+  title={title}
+  pageTitle="料金プラン (完全無料)"
+  description={description}
+>
+  <div class="pricing-page">
+    <!-- HERO HEADER -->
+    <header class="pricing-hero">
+      <div class="container text-center">
+        <span class="badge">100% FREE & OPEN ACCESS</span>
+        <h1 class="hero-heading">完全無料。広告なし。<br />すべてのアウトドア愛好家へ。</h1>
+        <p class="hero-subheading">
+          「雨か晴れか」ではなく「決行か、中止か」を導く18種目の専門気象判定エンジン。<br />
+          現場での安全と最高の体験を最優先するため、一般機能は完全無料・登録不要で開放しています。
+        </p>
+        <div class="hero-cta-wrap">
+          <a href={appUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+            <span>今すぐWebアプリを無料体験する</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="cta-note">⚡ アプリストア不要 · ブラウザを開いて1秒で起動</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PRICING TIERS -->
+    <section class="pricing-cards-section container">
+      <div class="cards-grid">
+        <!-- FREE TIER -->
+        <div class="pricing-card featured">
+          <div class="card-ribbon">最もおすすめ</div>
+          <div class="card-header">
+            <span class="plan-tag">一般ユーザー</span>
+            <h2 class="plan-title">Free プラン</h2>
+            <div class="plan-price">
+              <span class="price-num">¥0</span>
+              <span class="price-period">/ 永久無料</span>
+            </div>
+            <p class="plan-desc">全18種目のアウトドア気象判定、全国スポット、マイピンが今すぐ使える標準プラン。</p>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <ul class="features-list">
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>全18アクティビティ</strong>の特化判定スコア (0〜100点)</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>4段階コンディション判定</strong> (BEST / GOOD / CAUTION / STOP)</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>全国の主要スポット検索</strong> (サーフ、山、ゲレンデ、キャンプ、港)</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>GPS現在地 ＆ 地図「マイピン」登録</strong> (秘密のポイントを保存)</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>現場のリアルタイム実況・口コミ</strong>の閲覧</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>PWA対応</strong> (ホーム画面追加・全画面起動・軽量キャッシュ)</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>個人情報登録なし</strong> (名前・メール・クレカ入力一切不要)</span>
+            </li>
+          </ul>
+
+          <div class="card-footer">
+            <a href={appUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary full-width">
+              <span>今すぐ無料で始める</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- COMMUNITY CONTRIBUTOR TIER -->
+        <div class="pricing-card">
+          <div class="card-header">
+            <span class="plan-tag">コミュニティ参加</span>
+            <h2 class="plan-title">Community Contributor</h2>
+            <div class="plan-price">
+              <span class="price-num">¥0</span>
+              <span class="price-period">/ 無料 (貢献型)</span>
+            </div>
+            <p class="plan-desc">現場のリアルな状況を投稿し、仲間の安全と体験向上を支える実況レポーター。</p>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <ul class="features-list">
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>Freeプランの全機能</strong>をそのまま利用可能</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>現場コンディション・口コミ・実況</strong>の投稿</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>コミュニティ信用スコア</strong> (Trust Score) の獲得</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>スポット修正提案 ＆ 承認投票</strong>への参加権限</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>ニックネーム ＆ 固有ID</strong>によるセキュアな簡易プロファイル</span>
+            </li>
+          </ul>
+
+          <div class="card-footer">
+            <a href={appUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary full-width">
+              <span>実況コミュニティに参加する</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- PRO / ENTERPRISE TIER -->
+        <div class="pricing-card">
+          <div class="card-header">
+            <span class="plan-tag">施設・自治体・事業者</span>
+            <h2 class="plan-title">Pro & Enterprise</h2>
+            <div class="plan-price">
+              <span class="price-text">パートナー募集</span>
+            </div>
+            <p class="plan-desc">キャンプ場、スキー場、マリーナ、ガイド事業者向けの専用データ連携＆公式認証。</p>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <ul class="features-list">
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>施設専用ピンの公式認証バッジ</strong>付与</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>Webサイト埋め込み用 気象判定ウィジェット</strong></span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>公式アナウンス・運休/クローズ情報</strong>の優先配信</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>高頻度気象API連携 ＆ Webhook / LINE通知</strong></span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>安全基準策定コンサルティング</strong></span>
+            </li>
+          </ul>
+
+          <div class="card-footer">
+            <a href="/contact" class="btn btn-text full-width">
+              <span>提携・協業について問い合わせる →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY FREE SECTION -->
+    <section class="why-free-section container">
+      <div class="why-free-card">
+        <div class="why-free-content">
+          <span class="section-tag">POLICY & MISSION</span>
+          <h2>なぜOutdoor-Castは「完全無料」なのか？</h2>
+          <p>
+            多くのアウトドア事故は、「晴れているから大丈夫だろう」「わざわざ有料アプリを契約していないから詳しく調べられない」という情報の分断や初動の遅れから発生しています。
+          </p>
+          <p>
+            沖風によるSUPの遭難漂流、突風によるテント倒壊、稜線の強風による低体温症、急な増水による渓流の事故――。
+            命に関わる重大な気象危険ラインの判定は、<strong>誰もが思い立ったその瞬間に、1タップで確認できるインフラであるべき</strong>だと私たちは考えています。
+          </p>
+          <div class="reasons-grid">
+            <div class="reason-item">
+              <span class="reason-icon">🛡️</span>
+              <div>
+                <b>事故防止を最優先</b>
+                <p>課金壁やログイン壁を排除し、フィールドへ向かうすべての人が直前に安全確認できる状態を実現。</p>
+              </div>
+            </div>
+            <div class="reason-item">
+              <span class="reason-icon">🌐</span>
+              <div>
+                <b>オープンデータ ＆ コミュニティ循環</b>
+                <p>高精度なOpen-Meteoオープン気象モデルと、現地ユーザーの生きた実況が融合することで精度を高める分散型モデル。</p>
+              </div>
+            </div>
+            <div class="reason-item">
+              <span class="reason-icon">⚡</span>
+              <div>
+                <b>邪魔な広告・トラッキング一切なし</b>
+                <p>緊急時や電波の弱い山間部・海上でも1秒で表示できるよう、過度な広告バナーや追跡スクリプトは排除しています。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING FAQ -->
+    <section class="pricing-faq-section container">
+      <div class="text-center faq-header">
+        <span class="section-tag">FAQ</span>
+        <h2>料金・ご利用に関するよくある質問</h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Q. クレジットカードの登録は必要ですか？</h3>
+          <p>いいえ、クレジットカードや決済情報の入力は一切不要です。メールアドレスの登録も必要ありません。サイトを開けばその場ですぐに全機能をご利用いただけます。</p>
+        </div>
+
+        <div class="faq-card">
+          <h3>Q. 後から勝手に有料化されたりしませんか？</h3>
+          <p>一般ユーザー向けの全18アクティビティ判定、スポット検索、マイピン、現場実況機能は永久無料で提供し続けます。将来的に有料プラン（API大規模利用や事業者向け機能等）が追加される場合でも、一般機能が有料化されることはありません。</p>
+        </div>
+
+        <div class="faq-card">
+          <h3>Q. App StoreやGoogle Playでのダウンロードは必要ですか？</h3>
+          <p>不要です。Outdoor-CastはPWA（Progressive Web App）として構築されているため、スマートフォンのブラウザ（Safari / Chrome）で開き、「ホーム画面に追加」するだけでネイティブアプリ同様に利用できます。</p>
+        </div>
+
+        <div class="faq-card">
+          <h3>Q. 登録した「マイピン（秘密のポイント）」は公開されますか？</h3>
+          <p>いいえ、ご自身で登録したマイピンはブラウザのローカルストレージに安全に保管され、他のユーザーに公開されることはありません。自分だけの秘密の釣り場や波乗りポイントの予報を安心して管理できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="pricing-closing container text-center">
+      <h2>次のアウトドアを、もっと安全で最高のものに。</h2>
+      <p>18種目特化のリアルタイム気象判定を、今すぐ手に入れましょう。</p>
+      <a href={appUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+        <span>Outdoor-Cast を無料で起動する ↗</span>
+      </a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pricing-page {
+    padding-bottom: 80px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .pricing-hero {
+    padding: 60px 0 40px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    background: var(--gradient-brand-soft);
+    border: 1px solid var(--color-brand-soft);
+    margin-bottom: 20px;
+  }
+
+  .hero-heading {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: var(--font-weight-display, 800);
+    line-height: 1.25;
+    margin-bottom: 20px;
+    background: var(--gradient-headline);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-subheading {
+    font-size: var(--font-size-lg);
+    color: var(--color-muted);
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+  }
+
+  .hero-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-large {
+    padding: 16px 36px;
+    font-size: var(--font-size-lg);
+  }
+
+  .btn-primary {
+    background: var(--gradient-brand);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: light-dark(#f1f5f9, #1e293b);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    background: light-dark(#e2e8f0, #334155);
+  }
+
+  .btn-text {
+    background: transparent;
+    color: var(--color-brand);
+    border: 1px dashed var(--color-brand-soft);
+  }
+
+  .btn-text:hover {
+    background: var(--gradient-brand-soft);
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  .cta-note {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted);
+  }
+
+  /* CARDS GRID */
+  .pricing-cards-section {
+    padding: 40px 24px 60px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .pricing-card {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--color-brand);
+    background: light-dark(#ffffff, #131b2a);
+    box-shadow: 0 8px 30px rgba(5, 150, 105, 0.15);
+  }
+
+  .card-ribbon {
+    position: absolute;
+    top: -12px;
+    right: 24px;
+    background: var(--gradient-brand);
+    color: #ffffff;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .plan-tag {
+    display: inline-block;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-brand);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .plan-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .price-num {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--color-brand);
+    line-height: 1;
+  }
+
+  .price-period {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+  }
+
+  .price-text {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-brand);
+    margin: 8px 0;
+  }
+
+  .plan-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+    line-height: 1.6;
+    min-height: 48px;
+  }
+
+  .card-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 24px 0;
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+  }
+
+  .check-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-brand-soft);
+    color: var(--color-brand);
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-footer {
+    margin-top: auto;
+  }
+
+  /* WHY FREE SECTION */
+  .why-free-section {
+    padding: 30px 24px 60px;
+  }
+
+  .why-free-card {
+    background: light-dark(#f8fafc, #111827);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+  }
+
+  .section-tag {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-brand);
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .why-free-card h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: 20px;
+  }
+
+  .why-free-card > p {
+    font-size: var(--font-size-base);
+    color: var(--color-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .reason-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .reason-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .reason-item b {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--font-size-base);
+  }
+
+  .reason-item p {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* FAQ */
+  .pricing-faq-section {
+    padding: 40px 24px 60px;
+  }
+
+  .faq-header {
+    margin-bottom: 40px;
+  }
+
+  .faq-header h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .faq-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .faq-card h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: 10px;
+    color: var(--color-text);
+  }
+
+  .faq-card p {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* CLOSING */
+  .pricing-closing {
+    padding: 60px 24px 40px;
+    background: var(--gradient-brand-soft);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-brand-soft);
+    margin-top: 40px;
+  }
+
+  .pricing-closing h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: 12px;
+  }
+
+  .pricing-closing p {
+    font-size: var(--font-size-lg);
+    color: var(--color-muted);
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 960px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .reasons-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import Base from "../layouts/Base.astro";
+import OutdoorCastLanding from "../components/OutdoorCastLanding.astro";
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "home");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const defaultDescription = "18のアクティビティに特化した、行動判断のためのアウトドア気象エンジン。風向風速・波浪周期・気圧・雲量・視程・河川水位・暑さ指数(WBGT)から最適条件と中止危険ラインを即時判定。";
+const seo = page ? getSeoMeta(page, { siteUrl: Astro.url.origin, path: "/", defaultDescription }) : null;
+const landing = (page?.data.content as any[] | undefined)?.find((item) => item._type === "outdoor_landing");
+---
+<Base
+  title={seo?.title !== "Home" ? seo?.title : undefined}
+  pageTitle={page?.data.title}
+  description={seo?.description || defaultDescription}
+  canonical={seo?.canonical}
+  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+  {landing ? <div {...page?.edit.content}><OutdoorCastLanding value={landing} /></div> : <OutdoorCastLanding />}
+</Base>

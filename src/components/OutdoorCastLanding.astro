@@ -1,0 +1,2487 @@
+---
+import { sanitizeHref } from "emdash";
+
+interface FeatureItem {
+  title_ja: string;
+  title_en: string;
+  description_ja: string;
+  description_en: string;
+}
+
+interface FaqItem {
+  question_ja: string;
+  question_en: string;
+  answer_ja: string;
+  answer_en: string;
+}
+
+const { value } = Astro.props as { value?: Record<string, any> };
+const rawAppUrl = value?.app_url || "https://outdoor-cast.pages.dev/";
+const appUrl = sanitizeHref(rawAppUrl);
+
+const copy = {
+  ja: {
+    badge: "18アクティビティ特化・完全無料PWA",
+    title: "「雨か晴れか」ではなく、\n「決行か、中止か」を導く。",
+    intro: "風向・風速・うねり周期・気圧変化・雲量・視程・河川水位・暑さ指数(WBGT)・雪質。全18種のアウトドアアクティビティ別に、命運を分ける気象要因を精密スコアリングする特化型プラットフォーム。",
+    launchApp: "今すぐWebアプリを無料体験",
+    viewHowTo: "3ステップ使い方を見る",
+    viewMatrix: "18アクティビティ判定を見る",
+    exploreSafety: "危険判定エンジンを見る",
+    taglineSub: "Open-Meteo 高解像度気象データ連携 · オフライン対応 PWA · 完全無料",
+    simTitle: "リアルタイム気象判定シミュレーター",
+    simSubtitle: "アクティビティを選択して、判定ロジックをプレビュー",
+    whyTitle: "なぜ一般的な天気アプリでは不十分なのか？",
+    whySubtitle: "アウトドアでは「晴れ」の裏に潜む微細な気象変数が、最高の体験と致命的な事故の分水嶺となります。",
+    howToTitle: "登録不要・1秒でスタート。かんたん3ステップ使い方",
+    howToSubtitle: "アプリストアでの検索も個人情報の登録も一切不要。ブラウザを開いてすぐに使える直感的な利用フローをご紹介します。",
+    matrixTitle: "全18アクティビティ 天候左右要因マトリクス",
+    matrixSubtitle: "各アクティビティの最適気象条件と、即座に中止すべき危険ラインの定義一覧",
+    safetyTitle: "気象要因別の逆引きクリティカル度マトリクス",
+    safetySubtitle: "ひとつの気象要素が崩れたとき、どのアクティビティを警告・中止すべきか",
+    seasonsTitle: "春夏秋冬 四季変動マスター",
+    seasonsSubtitle: "季節ごとの狙い目ターゲット、コンディション推移、必携の安全装備",
+    archTitle: "技術アーキテクチャ & 気象データソース",
+    archSubtitle: "現場での即時判断を支える高信頼・低遅延の気象解析パイプライン",
+    communityTitle: "スポット連動 & フィールドコミュニティ",
+    communitySubtitle: "予報値と現場の実況を融合。アクティビティ仲間の生の声で精度を高める",
+    faqTitle: "よくある質問 (FAQ)",
+    ctaTitle: "気象がすべてを決める、すべてのアウトドアへ。",
+    ctaSubtitle: "Outdoor-Castで、安全で最高のアウトドア体験を手に入れましょう。登録不要ですぐに使えます。",
+    ctaBtn: "Outdoor-Cast を無料で起動する",
+    footerText: "18のアクティビティに特化した、行動判断のためのアウトドア気象エンジン"
+  },
+  en: {
+    badge: "18 ACTIVITIES METEOROLOGY · 100% FREE PWA",
+    title: "Don't just check the weather.\nKnow if your activity is a GO or NO-GO.",
+    intro: "Wind speed, gusts, swell period, pressure drops, cloud cover, visibility, and WBGT. Specialized real-time decision engine evaluating 18 outdoor activities against high-precision meteorological criteria.",
+    launchApp: "Experience Free Web App",
+    viewHowTo: "How to Use (3 Steps)",
+    viewMatrix: "Explore 18 Activities Matrix",
+    exploreSafety: "View Safety Abort Engine",
+    taglineSub: "Open-Meteo High-Resolution Ensemble · Offline-Ready PWA · 100% Free",
+    simTitle: "Real-time Weather Judgment Simulator",
+    simSubtitle: "Select an activity to preview the condition scoring logic",
+    whyTitle: "Why Standard Weather Apps Aren't Enough",
+    whySubtitle: "In the outdoors, hidden micro-variables behind a sunny forecast make the difference between epic memories and fatal accidents.",
+    howToTitle: "Zero Setup. Instant Launch. Easy 3 Steps",
+    howToSubtitle: "No app store downloads or sign-ups required. Open in your browser and get instant field weather clarity.",
+    matrixTitle: "18 Activities Meteorological Dependency Matrix",
+    matrixSubtitle: "Optimal conditions and non-negotiable abort thresholds defined for each sport",
+    safetyTitle: "Critical Reverse Meteorological Hazard Matrix",
+    safetySubtitle: "Which activities must abort immediately when a specific weather parameter deteriorates",
+    seasonsTitle: "Four Seasons Transition & Gear Master",
+    seasonsSubtitle: "Seasonal targets, changing field conditions, and mandatory safety equipment",
+    archTitle: "Technical Architecture & Meteorological Data",
+    archSubtitle: "High-reliability, low-latency weather processing pipeline built for field safety",
+    communityTitle: "Spot Integration & Field Community Reports",
+    communitySubtitle: "Merging numerical forecasts with ground-truth reports from outdoor athletes",
+    faqTitle: "Frequently Asked Questions",
+    ctaTitle: "Weather Decides Everything in the Wild.",
+    ctaSubtitle: "Equip your outdoor adventures with high-precision decision scoring on Outdoor-Cast. Ready in seconds.",
+    ctaBtn: "Launch Outdoor-Cast Free",
+    footerText: "Activity-first meteorological decision engine for 18 outdoor sports & disciplines"
+  }
+};
+
+const defaultFeatures: FeatureItem[] = [
+  {
+    title_ja: "18種目特化の多変数気象判定",
+    title_en: "18 Activity-Specific Multi-Variable Scoring",
+    description_ja: "スノー、マリン、山岳、スカイ、光学・自然観察、陸上の6カテゴリ18種目。降雨有無だけでなく、風速・波浪周期・湿度・大気シーイングまで多角的に解析。",
+    description_en: "Covers 18 sports across 6 categories: Snow, Marine, Mountain, Sky, Optics, and Land. Evaluates subtle conditions like wave period, humidity, seeing, and wind."
+  },
+  {
+    title_ja: "命を守る逆引き危険・中止判定エンジン",
+    title_en: "Critical Risk & Abort Decision Engine",
+    description_ja: "突風8m/sでのSUP沖漂流・テント倒壊、稜線風速15m/sでの登山低体温症、落雷警報など、アクティビティ固有の『即座の中止ライン』を即時警告。",
+    description_en: "Immediate warning triggers for critical abort thresholds: SUP offshore drift, tent pole collapse, alpine hypothermia wind, lightning strikes, and flash flood risks."
+  },
+  {
+    title_ja: "全国スポット ＆ GPS秘密のマイピン",
+    title_en: "Nationwide Spots & Secret GPS My Pin",
+    description_ja: "全国の有名サーフポイント、山頂、キャンプ場、ゲレンデ、漁港を網羅。さらに現在地や地図上から秘密のポイントをマイピン保存してピンポイント予報を管理可能。",
+    description_en: "Explore major surf breaks, peaks, campgrounds, ski resorts, and harbors across Japan, or save secret spots via GPS/map to track high-precision local forecasts."
+  },
+  {
+    title_ja: "現場実況コミュニティ ＆ 信用スコア",
+    title_en: "Field Community & Trust Score System",
+    description_ja: "「予報より波が良い」「黒菱は膝上パウダー」など現地の生きたコンディションを共有。相互承認投票と信用スコアによりデマや誤情報を防ぐ信頼設計。",
+    description_en: "Share real-time ground reports from the field. A decentralized reputation score and peer voting consensus protect information accuracy."
+  },
+  {
+    title_ja: "春夏秋冬 四季変動 ＆ ギアマスター",
+    title_en: "Four Seasons Condition & Gear Master",
+    description_ja: "季節によるターゲット獲物・雪質変化・必要装備（ドライスーツ・薪ストーブ・アイゼン等）を完全網羅。最適なシーズンと持ち物がひと目で分かります。",
+    description_en: "Year-round seasonal guide covering peak targets, condition transitions, and mandatory safety gear (drysuits, crampons, carbon monoxide detectors)."
+  },
+  {
+    title_ja: "Open-Meteo 高精度気象データ連携",
+    title_en: "Open-Meteo High-Resolution Integration",
+    description_ja: "ECMWF・GFS・ICONなど高解像度気象モデルと連携し、1時間ごとの詳細な時系列データを提供。全国の拠点・遠征先を即座に切り替え可能。",
+    description_en: "Powered by Open-Meteo ensemble forecasts with 1-hour resolution. Instant switching between base locations and outdoor spots across Japan."
+  }
+];
+
+const defaultFaqs: FaqItem[] = [
+  {
+    question_ja: "本当に完全無料で利用できますか？",
+    question_en: "Is Outdoor-Cast completely free to use?",
+    answer_ja: "はい、全18アクティビティのリアルタイム判定、全国スポット検索、GPSマイピン登録、現場実況の閲覧・投稿など、すべての機能を完全無料・広告なしでご利用いただけます。クレジットカードや課金登録は一切不要です。",
+    answer_en: "Yes, 100% free with zero ads. All features including 18-sport scoring, spot lookup, GPS My Pin, and community field reports are available without payment or credit card registration."
+  },
+  {
+    question_ja: "App StoreやGoogle Playでのダウンロードは必要ですか？",
+    question_en: "Do I need to download an app from an app store?",
+    answer_ja: "いいえ、ダウンロードは不要です。ブラウザから直接アクセスでき、PWA（Progressive Web App）に対応しているため、スマホのブラウザで「ホーム画面に追加」するだけでネイティブアプリ同様に1タップ起動できます。端末のストレージ容量も圧迫しません。",
+    answer_en: "No app download needed! It runs right in your browser as a modern PWA. Simply select 'Add to Home Screen' in Safari or Chrome to get a full-screen, native-app-like experience without taking up device storage."
+  },
+  {
+    question_ja: "一般的な天気予報アプリと何が違うのですか？",
+    question_en: "How is Outdoor-Cast different from standard weather apps?",
+    answer_ja: "一般の天気アプリは「晴れ・曇り・雨」と大まかな気温しか伝えません。しかしアウトドアでは「晴れていても沖風6m/sでSUPは漂流事故になる」「雨が止んでも上流増水でキャニオニングは即死の危険がある」「湿度30%の乾燥時にボルダリングのフリクションが最高になる」といったアクティビティ固有の要因が決定打となります。Outdoor-Castはこれらを18種目ごとに専門判定します。",
+    answer_en: "General weather apps only provide broad icons like sunny or rainy. In outdoor activities, specific micro-variables dictate life or death: offshore wind causing SUP drift, upstream rainfall causing flash floods in canyons, or low humidity giving rock climbers maximum friction. Outdoor-Cast evaluates these exact criteria per sport."
+  },
+  {
+    question_ja: "登録した「マイピン（秘密のポイント）」は他人にバレませんか？",
+    question_en: "Are my custom secret pins visible to others?",
+    answer_ja: "公開されません。GPSや地図から登録したマイピンは、お客様の端末（ブラウザのローカルストレージ）にのみ保存されます。秘密の釣りポイントや自分だけの波乗りポイントの情報を安心して管理できます。",
+    answer_en: "No, they remain completely private. Custom GPS My Pins are stored securely in your device local storage and never shared publicly without your explicit action."
+  },
+  {
+    question_ja: "どのような気象データをもとに判定していますか？",
+    question_en: "What meteorological data sources are used?",
+    answer_ja: "Open-Meteo APIを通じて、ECMWFやGFSなどの世界最高峰の数値予報モデルから、地上風速・突風(ガスト)・波高・うねり周期・気圧・雲量・視程・相対湿度・降水量・気温・暑さ指数(WBGT)などを取得し、独自のマトリクスアルゴリズムで0〜100点にスコアリングしています。",
+    answer_en: "We integrate with Open-Meteo API to ingest high-resolution data from global models including ECMWF and GFS, covering wind speed, gusts, wave height, swell period, barometric pressure, cloud cover, visibility, humidity, precipitation, and WBGT."
+  },
+  {
+    question_ja: "現場実況コミュニティと信用スコアとは何ですか？",
+    question_en: "What is the field community and trust score system?",
+    answer_ja: "予報値と現地の体感（実際の雪質や波の割れ方、混雑度）のズレをユーザー同士で共有する仕組みです。正確な実況を投稿したり有益な情報に投票することで信用スコアが上昇し、誤情報や荒らしを自然に排除する相互評価コミュニティです。",
+    answer_en: "It bridges the gap between numerical forecasts and on-site reality (snow texture, surf peak shape, parking lots). Active contributors earn trust scores, and peer voting keeps information accurate and grief-free."
+  }
+];
+
+const featureList = value?.features?.length ? value.features : defaultFeatures;
+const faqList = value?.faq?.length ? value.faq : defaultFaqs;
+---
+
+<div class="outdoor-landing" data-language="ja">
+  <!-- HERO SECTION -->
+  <section class="hero-wrap" id="top">
+    <div class="hero-container">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="pulse-indicator"></span>
+          <span data-ja={copy.ja.badge} data-en={copy.en.badge}>{copy.ja.badge}</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-ja={value?.hero_headline_ja || copy.ja.title} data-en={value?.hero_headline_en || copy.en.title}>
+            {value?.hero_headline_ja || copy.ja.title}
+          </span>
+        </h1>
+        <p class="hero-description" data-ja={value?.hero_intro_ja || copy.ja.intro} data-en={value?.hero_intro_en || copy.en.intro}>
+          {value?.hero_intro_ja || copy.ja.intro}
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href={appUrl} target="_blank" rel="noopener noreferrer">
+            <span data-ja={copy.ja.launchApp} data-en={copy.en.launchApp}>{copy.ja.launchApp}</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn-secondary" href="#how-to-use">
+            <span data-ja={copy.ja.viewHowTo} data-en={copy.en.viewHowTo}>{copy.ja.viewHowTo}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="btn-text" href="#matrix">
+            <span data-ja={copy.ja.viewMatrix} data-en={copy.en.viewMatrix}>{copy.ja.viewMatrix}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="hero-specs">
+          <span class="spec-tag">⚡ 18 Activities</span>
+          <span class="spec-tag">🎁 完全無料・登録不要</span>
+          <span class="spec-tag">📱 PWAホーム画面追加</span>
+          <span class="spec-tag">📍 全国スポット＆マイピン</span>
+          <span class="spec-tag">🛰️ Open-Meteo Ensemble</span>
+        </div>
+      </div>
+
+      <!-- HERO INTERACTIVE SIMULATION CARD -->
+      <div class="hero-right">
+        <div class="sim-card">
+          <div class="sim-header">
+            <div class="sim-window-dots"><i></i><i></i><i></i></div>
+            <div class="sim-title-wrap">
+              <span class="sim-tag">LIVE SIMULATION</span>
+              <span class="sim-loc">Base: 東京 / 八丈島 / 白馬 / 湘南</span>
+            </div>
+            <span class="sim-status-live">
+              <span class="dot-green"></span>
+              <span>ONLINE</span>
+            </span>
+          </div>
+
+          <!-- Activity switcher tabs -->
+          <div class="sim-tabs" role="tablist">
+            <button type="button" class="sim-tab active" data-sim="surfing">🏄 サーフィン</button>
+            <button type="button" class="sim-tab" data-sim="camp">⛺ キャンプ</button>
+            <button type="button" class="sim-tab" data-sim="snow">⛷️ スキー・スノボ</button>
+            <button type="button" class="sim-tab" data-sim="climbing">🧗 ボルダリング</button>
+            <button type="button" class="sim-tab" data-sim="fishing">🎣 海・渓流釣り</button>
+            <button type="button" class="sim-tab" data-sim="astronomy">🔭 天体観測</button>
+          </div>
+
+          <!-- Dynamic Output Card -->
+          <div class="sim-body" id="sim-display">
+            <!-- Defaults to Surfing -->
+            <div class="sim-score-banner best">
+              <div class="score-meta">
+                <span class="score-label">総合判定スコア</span>
+                <span class="score-verdict">【BEST 最高コンディション】</span>
+              </div>
+              <div class="score-badge">94 / 100</div>
+            </div>
+
+            <div class="sim-metrics-grid">
+              <div class="metric-card">
+                <span class="metric-name">風向・風速</span>
+                <b class="metric-val text-green">北東 2.2 m/s</b>
+                <small class="metric-sub">理想のオフショア (陸風)</small>
+              </div>
+              <div class="metric-card">
+                <span class="metric-name">波高・周期</span>
+                <b class="metric-val text-green">1.8m / 11.4s</b>
+                <small class="metric-sub">長周期うねり・胸〜頭</small>
+              </div>
+              <div class="metric-card">
+                <span class="metric-name">潮汐 (Tide)</span>
+                <b class="metric-val">大潮 ミドル</b>
+                <small class="metric-sub">潮が大きく動くゴールデンタイム</small>
+              </div>
+              <div class="metric-card">
+                <span class="metric-name">海水温</span>
+                <b class="metric-val">22.8 ℃</b>
+                <small class="metric-sub">ジャージフル / スプリング可</small>
+              </div>
+            </div>
+
+            <div class="sim-advice-box">
+              <div class="advice-icon">💡</div>
+              <div class="advice-content">
+                <b>フィールドアドバイス：</b>
+                <p>面ツル（フラットフェイス）で波の形が非常に美しく整っています。ダンパー化せずロングライド可能。午前11時頃にオンショアへシフト予報のため早めのエントリーが推奨されます。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-footer">
+            <span>Open-Meteo High-Resolution Ensemble Engine v4.2</span>
+            <a href={appUrl} target="_blank" rel="noopener noreferrer" class="sim-link">アプリで全判定を見る ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM VS SOLUTION SECTION -->
+  <section class="section section-why" id="why">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">PARADIGM SHIFT</span>
+        <h2 data-ja={copy.ja.whyTitle} data-en={copy.en.whyTitle}>{copy.ja.whyTitle}</h2>
+        <p data-ja={copy.ja.whySubtitle} data-en={copy.en.whySubtitle}>{copy.ja.whySubtitle}</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="comp-card">
+          <div class="comp-badge general">一般的な天気アプリ</div>
+          <div class="comp-scenario">
+            <span class="comp-icon">☀️</span>
+            <h4>「快晴 24℃・絶好の行楽日和！」</h4>
+            <p class="comp-desc">一般的なアプリは地上の晴雨・気温しか見ず、アクティビティ特有の気象リスクを検知できません。</p>
+          </div>
+          <div class="comp-verdict danger">
+            <span class="danger-title">⚠️ 現場で起きる現実の危険</span>
+            <ul>
+              <li><strong>SUP：</strong>沖へ吹くオフショア6m/sで帰還不能・漂流事故多発</li>
+              <li><strong>登山：</strong>稜線で風速14m/s突風、体感温度急低下で低体温症</li>
+              <li><strong>キャニオニング：</strong>晴天でも上流の豪雨増水で鉄砲水リスク</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-card highlight">
+          <div class="comp-badge outdoorcast">Outdoor-Castの判定エンジン</div>
+          <div class="comp-scenario">
+            <span class="comp-icon">🎯</span>
+            <h4>多変数マトリクスによる「行動判定」</h4>
+            <p class="comp-desc">風向・突風(ガスト)・波高周期・気圧推移・湿度・上流降雨履歴・WBGTまで連動計算。</p>
+          </div>
+          <div class="comp-verdict safe">
+            <span class="safe-title">✅ 18種目それぞれの安全・最適解</span>
+            <ul>
+              <li><strong>SUP：</strong>「沖風5m/s超のため湾外航行NO-GO（中止）」を明示</li>
+              <li><strong>クライミング：</strong>「湿度32%・完全乾燥で年間最高のフリクションGO」</li>
+              <li><strong>天体観測：</strong>「雲量0%・新月期・気流安定。満天の銀河撮影可能」</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO USE SECTION (簡単な使い方) -->
+  <section class="section section-how-to-use" id="how-to-use">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">QUICK START GUIDE</span>
+        <h2 data-ja={copy.ja.howToTitle} data-en={copy.en.howToTitle}>{copy.ja.howToTitle}</h2>
+        <p data-ja={copy.ja.howToSubtitle} data-en={copy.en.howToSubtitle}>{copy.ja.howToSubtitle}</p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">STEP 01</span>
+            <span class="step-icon">🎯</span>
+          </div>
+          <h3 data-ja="18種目からアクティビティを選択" data-en="Select Your Activity">18種目からアクティビティを選択</h3>
+          <p data-ja="サーフィン、スキー・スノボ、キャンプ、登山、釣り、SUPなど、これから行く予定のアウトドアをワンタップで選ぶだけ。種目ごとの専門判定ロジックが即座に切り替わります。" data-en="Pick from 18 specialized sports including surfing, snowsports, camping, hiking, fishing, or SUP. The matrix instantly adapts to the unique criteria of your discipline.">サーフィン、スキー・スノボ、キャンプ、登山、釣り、SUPなど、これから行く予定のアウトドアをワンタップで選ぶだけ。種目ごとの専門判定ロジックが即座に切り替わります。</p>
+          <div class="step-tip">💡 例: サーフィンなら「うねり周期・風向」、登山なら「稜線風速・気温急変」</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">STEP 02</span>
+            <span class="step-icon">📍</span>
+          </div>
+          <h3 data-ja="スポットを選ぶ or GPSマイピンを登録" data-en="Pick Spot or Drop GPS My Pin">スポットを選ぶ or GPSマイピンを登録</h3>
+          <p data-ja="全国の主要サーフポイント、山頂、キャンプ場、スキー場、漁港・河川から検索。さらに、GPS現在地や地図上をタップして『自分だけの秘密のポイント』をマイピンとして無料保存できます。" data-en="Choose from major national outdoor spots or drop a custom pin via GPS/map to monitor your own secret break, backcountry peak, or fishing honey-hole.">全国の主要サーフポイント、山頂、キャンプ場、スキー場、漁港・河川から検索。さらに、GPS現在地や地図上をタップして『自分だけの秘密のポイント』をマイピンとして無料保存できます。</p>
+          <div class="step-tip">🔒 マイピンは端末内に安全保存され、他人に知られる心配はありません</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">STEP 03</span>
+            <span class="step-icon">📊</span>
+          </div>
+          <h3 data-ja="0〜100点スコア＆最適ギアをチェック" data-en="Check 0-100 Score & Optimal Gear">0〜100点スコア＆最適ギアをチェック</h3>
+          <p data-ja="「BEST」「GOOD」「CAUTION」「STOP（中止）」の4段階判定と、1時間ごとの詳細な気象グラフ（風速・波高・潮汐・雪質等）を一目で把握。季節別の必要装備アドバイスも確認できます。" data-en="View clear 4-level composite scoring (BEST / GOOD / CAUTION / STOP) with hourly graphs for wind, waves, tides, or snow, along with mandatory gear recommendations.">「BEST」「GOOD」「CAUTION」「STOP（中止）」の4段階判定と、1時間ごとの詳細な気象グラフ（風速・波高・潮汐・雪質等）を一目で把握。季節別の必要装備アドバイスも確認できます。</p>
+          <div class="step-tip">⚠️ 危険な突風や高波には「赤色中止アラート」で命を守る警告を発令</div>
+        </div>
+
+        <!-- Step 4 (Plus) -->
+        <div class="step-card highlight">
+          <div class="step-header">
+            <span class="step-badge plus">PLUS (+)</span>
+            <span class="step-icon">🗣️</span>
+          </div>
+          <h3 data-ja="現地の生声を実況・コミュニティ共有" data-en="Post & Read Live Field Reports">現地の生声を実況・コミュニティ共有</h3>
+          <p data-ja="「予報通りの膝上パウダー！」「朝イチ面ツル、駐車場混雑中」など、現地のリアルな状況を写真や口コミで投稿・閲覧。仲間同士で最新のコンディションを共有できます。" data-en="Share ground-truth conditions like fresh powder depth, surf clean-ups, or parking availability. Community trust scores keep reports accurate and verified.">「予報通りの膝上パウダー！」「朝イチ面ツル、駐車場混雑中」など、現地のリアルな状況を写真や口コミで投稿・閲覧。仲間同士で最新のコンディションを共有できます。</p>
+          <div class="step-tip">⭐ 投稿や投票で「信用スコア」がアップし、信頼できる情報網を形成</div>
+        </div>
+      </div>
+
+      <!-- PWA Install Guide Banner -->
+      <div class="pwa-guide-box">
+        <div class="pwa-guide-top">
+          <span class="pwa-badge">PROGRESSIVE WEB APP</span>
+          <h3 data-ja="📱 スマホのホーム画面に追加して、アプリ感覚で1秒起動！" data-en="📱 Add to Home Screen for 1-Tap Instant App Launch">📱 スマホのホーム画面に追加して、アプリ感覚で1秒起動！</h3>
+          <p data-ja="Outdoor-CastはPWA（Progressive Web App）に対応。App StoreやGoogle Playでの検索・ダウンロード不要で、ホーム画面にアイコンを追加してすぐ使えます。" data-en="Outdoor-Cast is a full PWA. No app store installation needed. Add it to your home screen in seconds.">Outdoor-CastはPWA（Progressive Web App）に対応。App StoreやGoogle Playでの検索・ダウンロード不要で、ホーム画面にアイコンを追加してすぐ使えます。</p>
+        </div>
+
+        <div class="pwa-columns">
+          <div class="pwa-guide-col">
+            <div class="device-pill">🍎 iPhone (Safari)</div>
+            <ol class="pwa-steps-list">
+              <li>Safariで <a href={appUrl} target="_blank" rel="noopener noreferrer"><strong>outdoor-cast.pages.dev</strong></a> を開く</li>
+              <li>画面下の共有アイコン <strong>[↑]</strong> をタップ</li>
+              <li>メニューから <strong>「ホーム画面に追加」</strong> を選択して完了！</li>
+            </ol>
+          </div>
+
+          <div class="pwa-guide-col">
+            <div class="device-pill">🤖 Android (Chrome)</div>
+            <ol class="pwa-steps-list">
+              <li>Chromeで <a href={appUrl} target="_blank" rel="noopener noreferrer"><strong>outdoor-cast.pages.dev</strong></a> を開く</li>
+              <li>画面右上のメニュー <strong>[︙]</strong> をタップ</li>
+              <li><strong>「アプリをインストール」</strong> または <strong>「ホーム画面に追加」</strong> を選択</li>
+            </ol>
+          </div>
+
+          <div class="pwa-guide-col perks-col">
+            <div class="device-pill perk">✨ PWAのメリット</div>
+            <ul class="pwa-perks-list">
+              <li>⚡ <strong>電波微弱な現場でも高速起動</strong>（軽量キャッシュ）</li>
+              <li>📲 <strong>全画面アプリモード</strong>（URLバーが消え快適操作）</li>
+              <li>💾 <strong>スマホ容量を圧迫しない</strong>（数MB以下の超軽量）</li>
+              <li>🔄 <strong>更新作業不要</strong>（常に最新の気象モデルが反映）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pwa-action-center">
+          <a class="btn-primary btn-large" href={appUrl} target="_blank" rel="noopener noreferrer">
+            <span data-ja="今すぐWebアプリを体験する ↗" data-en="Launch Web App Now ↗">今すぐWebアプリを体験する ↗</span>
+          </a>
+          <span class="pwa-note">※ 登録・課金なし。今すぐブラウザでご利用いただけます</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY FEATURES SECTION -->
+  <section class="section section-features" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">CORE CAPABILITIES</span>
+        <h2 data-ja="Outdoor-Cast のコア機能・強み" data-en="Core Pillars & Strengths of Outdoor-Cast">Outdoor-Cast のコア機能・強み</h2>
+        <p data-ja="気象予報を行動判断へ。アウトドア愛好家とプロフェッショナルのための機能設計。" data-en="Turning raw weather forecasts into actionable decisions for athletes and guides.">気象予報を行動判断へ。アウトドア愛好家とプロフェッショナルのための機能設計。</p>
+      </div>
+
+      <div class="features-grid">
+        {featureList.map((item: any, i: number) => (
+          <div class="feature-item">
+            <div class="feature-num">{String(i + 1).padStart(2, "0")}</div>
+            <h3 data-ja={item.title_ja} data-en={item.title_en}>{item.title_ja}</h3>
+            <p data-ja={item.description_ja} data-en={item.description_en}>{item.description_ja}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 ACTIVITIES MATRIX EXPLORER SECTION -->
+  <section class="section section-matrix" id="activities">
+    <span id="matrix" style="display:block; position:relative; top:-70px; visibility:hidden;"></span>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">COMPREHENSIVE MATRIX</span>
+        <h2 data-ja={copy.ja.matrixTitle} data-en={copy.en.matrixTitle}>{copy.ja.matrixTitle}</h2>
+        <p data-ja={copy.ja.matrixSubtitle} data-en={copy.en.matrixSubtitle}>{copy.ja.matrixSubtitle}</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="matrix-filters">
+        <button type="button" class="mfilter-btn active" data-category="all">全18種目表示</button>
+        <button type="button" class="mfilter-btn" data-category="snow">❄️ スノー (1)</button>
+        <button type="button" class="mfilter-btn" data-category="marine">🌊 マリン・ウォーター (6)</button>
+        <button type="button" class="mfilter-btn" data-category="mountain">⛰️ 山岳・アウトドア (3)</button>
+        <button type="button" class="mfilter-btn" data-category="sky">🪂 スカイ (3)</button>
+        <button type="button" class="mfilter-btn" data-category="optics">🌌 光学・自然観察 (2)</button>
+        <button type="button" class="mfilter-btn" data-category="road">🚴 陸上・ロード (3)</button>
+      </div>
+
+      <!-- Matrix Cards Grid -->
+      <div class="activities-grid" id="activities-container">
+        <!-- 1. Snow sports -->
+        <article class="act-card" data-cat="snow">
+          <div class="act-header">
+            <span class="act-icon">⛷️</span>
+            <div>
+              <h3>スノースポーツ <small>(スキー / スノボ)</small></h3>
+              <span class="act-tag cat-snow">スノー</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>新雪量、気温、風速、視程、降雨
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>気温：-10℃〜-3℃（ドライパウダー）/ 新雪：20〜40cm / 風速：&lt; 5m/s、高視程</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>降雨（雪質崩壊）、風速 &gt; 12〜15m/s（リフト運休）、ホワイトアウト、急な昇温（雪崩リスク急増）</p>
+          </div>
+        </article>
+
+        <!-- 2. Surfing -->
+        <article class="act-card" data-cat="marine">
+          <div class="act-header">
+            <span class="act-icon">🏄</span>
+            <div>
+              <h3>サーフィン</h3>
+              <span class="act-tag cat-marine">マリン</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風向・風速、波高・周期、うねり方向、潮汐
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>風：穏やかなオフショア（陸風）/ 波高：胸〜頭（周期 9〜14秒）/ 潮：ミドルタイド</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>強オンショア（波が潰れる）、クローズアウト（ダンパー大波）、台風直撃、落雷、離岸流</p>
+          </div>
+        </article>
+
+        <!-- 3. Fishing -->
+        <article class="act-card" data-cat="marine">
+          <div class="act-header">
+            <span class="act-icon">🎣</span>
+            <div>
+              <h3>釣り <small>(海・渓流・湖)</small></h3>
+              <span class="act-tag cat-marine">マリン</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風速、降雨（増水・濁り）、波浪、気圧、潮汐、水温
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>風速：&lt; 3〜4m/s / 潮：大潮・中潮（上げ3分・下げ7分）/ 気圧低下時（魚の活性UP）</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>風速 &gt; 7〜8m/s（キャスト不可・船止め）、波高 &gt; 2.0m（磯波被り転落）、豪雨濁流、落雷</p>
+          </div>
+        </article>
+
+        <!-- 4. SUP -->
+        <article class="act-card" data-cat="marine">
+          <div class="act-header">
+            <span class="act-icon">🏄‍♂️</span>
+            <div>
+              <h3>SUP <small>(スタンドアップパドル)</small></h3>
+              <span class="act-tag cat-marine">マリン</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風速・風向、波高、うねり、潮汐
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>風速：&lt; 3m/s（微風・凪）/ 面ツル（フラットウォーター）</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>風速 &gt; 5〜6m/s（沖へのオフショア漂流事故）、うねり・白波発生</p>
+          </div>
+        </article>
+
+        <!-- 5. Diving / Snorkeling -->
+        <article class="act-card" data-cat="marine">
+          <div class="act-header">
+            <span class="act-icon">🤿</span>
+            <div>
+              <h3>ダイビング / シュノーケル</h3>
+              <span class="act-tag cat-marine">マリン</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>波高、うねり、風向、潮流、降雨（透明度）
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>波高：&lt; 1.0m、穏やかな潮 / 透明度 &gt; 15〜20m、晴天</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>波高 &gt; 1.5〜2.0m、高いうねり、激流（カレント）、降雨後の濁流流入</p>
+          </div>
+        </article>
+
+        <!-- 6. Kayak / Rafting / Canyoning -->
+        <article class="act-card" data-cat="marine">
+          <div class="act-header">
+            <span class="act-icon">🚣</span>
+            <div>
+              <h3>カヤック / ラフティング / キャニオニング</h3>
+              <span class="act-tag cat-marine">マリン</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>上流降雨量、河川水位、ダム放流、風速
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>適度な水量、晴天〜曇天 / 風速：&lt; 4m/s</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>上流の豪雨・急激な増水（鉄砲水）、ダム放流警報、ダム湖の突風</p>
+          </div>
+        </article>
+
+        <!-- 7. Sailing / Yacht -->
+        <article class="act-card" data-cat="marine">
+          <div class="act-header">
+            <span class="act-icon">⛵</span>
+            <div>
+              <h3>セーリング / ヨット</h3>
+              <span class="act-tag cat-marine">マリン</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風速・風向、突風(ガスト)、波高
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>安定した風速：4〜8m/s / 周期の長い穏やかな波</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>無風（デッドカーム：航行不能）、風速 &gt; 12〜15m/s、急激な突風（転覆リスク）</p>
+          </div>
+        </article>
+
+        <!-- 8. Camping -->
+        <article class="act-card" data-cat="mountain">
+          <div class="act-header">
+            <span class="act-icon">⛺</span>
+            <div>
+              <h3>キャンプ</h3>
+              <span class="act-tag cat-mountain">山岳・野外</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>降雨、風速・突風、気温（寒暖差）、落雷
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>晴れ〜薄曇り、風速 &lt; 3m/s / 適温（15〜22℃）</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>風速 &gt; 8〜10m/s（テント倒壊・ポール破損）、豪雨（冠水・土砂崩れ）、落雷</p>
+          </div>
+        </article>
+
+        <!-- 9. Climbing -->
+        <article class="act-card" data-cat="mountain">
+          <div class="act-header">
+            <span class="act-icon">🧗</span>
+            <div>
+              <h3>外岩ボルダリング / クライミング</h3>
+              <span class="act-tag cat-mountain">山岳・野外</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>湿度、降雨、気温（岩肌の温度・フリクション）
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>湿度 &lt; 50%（完全乾燥）、気温 10〜18℃ / 前日・当日ともに完全乾燥</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>降雨・結露（滑落危険・ホールド破損）、高温多湿（手汗でヌメり登攀不能）</p>
+          </div>
+        </article>
+
+        <!-- 10. Mountaineering / Trekking -->
+        <article class="act-card" data-cat="mountain">
+          <div class="act-header">
+            <span class="act-icon">⛰️</span>
+            <div>
+              <h3>登山 / トレッキング</h3>
+              <span class="act-tag cat-mountain">山岳・野外</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風速、降雨、気温、視程、落雷、降雪
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>高気圧圏内、微風、高視程 / 稜線風速 &lt; 5m/s</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>稜線風速 &gt; 15m/s（滑落・低体温症）、豪雨、雷雲（即座避難）、ホワイトアウト</p>
+          </div>
+        </article>
+
+        <!-- 11. Paragliding -->
+        <article class="act-card" data-cat="sky">
+          <div class="act-header">
+            <span class="act-icon">🪂</span>
+            <div>
+              <h3>パラグライダー / ハンググライダー</h3>
+              <span class="act-tag cat-sky">スカイ</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風速・風向、突風(ガスト)、上昇気流、降雨
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>向かい風 2〜5m/s（一定方向）/ 安定した適度なサーマル</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>風速 &gt; 6〜7m/s、風向反転・横風、ガスト比 &gt; 1.5、降雨、積乱雲接近</p>
+          </div>
+        </article>
+
+        <!-- 12. Hot Air Balloon -->
+        <article class="act-card" data-cat="sky">
+          <div class="act-header">
+            <span class="act-icon">🎈</span>
+            <div>
+              <h3>熱気球</h3>
+              <span class="act-tag cat-sky">スカイ</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風速、地表逆転層、降雨、垂直気流
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>風速 &lt; 3m/s（早朝の凪・微風）/ 大気安定</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>風速 &gt; 4m/s、日照による熱上昇気流、雨天</p>
+          </div>
+        </article>
+
+        <!-- 13. Drone Aerial -->
+        <article class="act-card" data-cat="sky">
+          <div class="act-header">
+            <span class="act-icon">🛸</span>
+            <div>
+              <h3>ドローン空撮</h3>
+              <span class="act-tag cat-sky">スカイ</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>風速・突風、降雨、気温
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>風速 &lt; 4m/s、晴天、適温</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>風速 &gt; 7〜8m/s（姿勢制御不能・ロスト）、雨天、0℃未満（急激な電圧降下）</p>
+          </div>
+        </article>
+
+        <!-- 14. Astronomy -->
+        <article class="act-card" data-cat="optics">
+          <div class="act-header">
+            <span class="act-icon">🔭</span>
+            <div>
+              <h3>天体観測 / 星空撮影</h3>
+              <span class="act-tag cat-optics">光学・自然</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>雲量、湿度、気流(シーイング)、月齢
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>雲量 0〜10%（快晴）、低湿度 / 新月期（月明かりなし）</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>全天雲量 &gt; 30%、高湿度（結露）、満月期（淡い星雲が見えない）</p>
+          </div>
+        </article>
+
+        <!-- 15. Sea of Clouds (Unkai) -->
+        <article class="act-card" data-cat="optics">
+          <div class="act-header">
+            <span class="act-icon">☁️</span>
+            <div>
+              <h3>雲海鑑賞</h3>
+              <span class="act-tag cat-optics">光学・自然</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>湿度、放射冷却、風速、前日の雨、寒暖差
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>前日雨＋当日晴天、風速 &lt; 2m/s / 早朝の激しい冷え込み</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>強風（雲が散る）、低湿度、雨天、昼夜寒暖差不足</p>
+          </div>
+        </article>
+
+        <!-- 16. Golf -->
+        <article class="act-card" data-cat="road">
+          <div class="act-header">
+            <span class="act-icon">⛳</span>
+            <div>
+              <h3>ゴルフ</h3>
+              <span class="act-tag cat-road">陸上・ロード</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>降雨、風速、落雷、気温・霜
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>微風（&lt; 3m/s）、晴天〜曇天、適温</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>落雷警報（即時プレー中断・待避義務）、豪雨冠水、降雪・凍結</p>
+          </div>
+        </article>
+
+        <!-- 17. Road Bike / Touring -->
+        <article class="act-card" data-cat="road">
+          <div class="act-header">
+            <span class="act-icon">🚴</span>
+            <div>
+              <h3>ロードバイク / ツーリング</h3>
+              <span class="act-tag cat-road">陸上・ロード</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>降雨（路面状況）、横風、気温
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>ドライ路面、風速 &lt; 4m/s、適温</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>ウェット路面（スリップ・制動距離2倍）、横風 &gt; 8m/s（突風転倒）</p>
+          </div>
+        </article>
+
+        <!-- 18. Trail Running / Marathon -->
+        <article class="act-card" data-cat="road">
+          <div class="act-header">
+            <span class="act-icon">🏃</span>
+            <div>
+              <h3>トレイルラン / マラソン</h3>
+              <span class="act-tag cat-road">陸上・ロード</span>
+            </div>
+          </div>
+          <div class="act-params">
+            <strong>主要気象要因：</strong>暑さ指数 (WBGT)、降雨（泥濘）、風速
+          </div>
+          <div class="act-box best">
+            <span class="box-label">最適条件</span>
+            <p>気温 10〜15℃、曇天、ドライ路面</p>
+          </div>
+          <div class="act-box danger">
+            <span class="box-label">危険・中止ライン</span>
+            <p>WBGT &gt; 28〜31℃（熱中症厳重警戒）、豪雨によるトレイル崩落・スリップ</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="matrix-cta-bar">
+        <p>全18種目の「春夏秋冬四季別変動」と「必須装備」の完全一覧表はこちら：</p>
+        <a href="/matrix" class="btn-matrix-all">完全版マトリクス表を開く ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY / REVERSE CRITICAL HAZARD ENGINE SECTION -->
+  <section class="section section-safety" id="safety">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill danger-pill">SAFETY DECISION ENGINE</span>
+        <h2 data-ja={copy.ja.safetyTitle} data-en={copy.en.safetyTitle}>{copy.ja.safetyTitle}</h2>
+        <p data-ja={copy.ja.safetySubtitle} data-en={copy.en.safetySubtitle}>{copy.ja.safetySubtitle}</p>
+      </div>
+
+      <div class="hazard-grid">
+        <div class="hazard-card">
+          <div class="hazard-badge">💨 強風 (風速 &gt; 6〜10m/s)</div>
+          <h4>【即中止 / 航行危険】</h4>
+          <p>パラグライダー、熱気球、SUP（沖への漂流）、ドローン、スノースポーツ（リフト運休・猛吹雪）、テント倒壊</p>
+          <div class="hazard-note">判定ルール：瞬間最大突風(ガスト)比が1.5倍以上の場合は即座にNO-GO判定へ格下げ。</div>
+        </div>
+
+        <div class="hazard-card">
+          <div class="hazard-badge">🌧️ 降雨 / 豪雨</div>
+          <h4>【即中止 / スリップ・視界喪失】</h4>
+          <p>外岩クライミング（岩質崩壊・滑落）、天体観測（雲量100%）、ドローン（浸水破損）、スノー（雪質崩壊・ザラメ化）</p>
+          <div class="hazard-note">判定ルール：前日降雨による岩肌染み出し、河川上流降雨の増水鉄砲水も自動追跡。</div>
+        </div>
+
+        <div class="hazard-card danger-high">
+          <div class="hazard-badge">⚡ 落雷 / 積乱雲</div>
+          <h4>【人命危険・即時避難義務】</h4>
+          <p>ゴルフ（カーボン・金属シャフト避雷）、登山（稜線逃げ場なし）、海・渓流釣り（カーボンロッド）、マリン全般</p>
+          <div class="hazard-note">判定ルール：半径10km以内の発雷・積乱雲急発達兆候で、すべての露出アクティビティを強制ABORT。</div>
+        </div>
+
+        <div class="hazard-card">
+          <div class="hazard-badge">🌫️ 視界不良 / ホワイトアウト</div>
+          <h4>【重大遭難リスク】</h4>
+          <p>スノー（視程 &lt; 50m ホワイトアウト滑落）、登山（ルート消失・道迷い）、ダイビング（浮上後の母船ロスト）</p>
+          <div class="hazard-note">判定ルール：湿度100%濃霧、降雪・強風複合での視程低下を早期警戒。</div>
+        </div>
+
+        <div class="hazard-card">
+          <div class="hazard-badge">🌡️ 急激な気温急変・寒暖差</div>
+          <h4>【雪崩・低体温症・熱中症】</h4>
+          <p>スノー（厳冬期急昇温による雪崩リスク急増）、登山（風速1mで体感-1℃ 低体温症）、マラソン（WBGT &gt; 28℃）</p>
+          <div class="hazard-note">判定ルール：暑さ指数WBGTおよび稜線風冷え指数（Wind Chill）によるダブルチェック。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR SEASONS SECTION -->
+  <section class="section section-seasons" id="seasons">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">SEASONAL MATRIX</span>
+        <h2 data-ja={copy.ja.seasonsTitle} data-en={copy.en.seasonsTitle}>{copy.ja.seasonsTitle}</h2>
+        <p data-ja={copy.ja.seasonsSubtitle} data-en={copy.en.seasonsSubtitle}>{copy.ja.seasonsSubtitle}</p>
+      </div>
+
+      <div class="seasons-grid">
+        <div class="season-card spring">
+          <div class="season-tag">🌸 春 (3〜5月)</div>
+          <h3>新緑・解禁・寒暖差</h3>
+          <ul>
+            <li><strong>スノー：</strong>春スキー・コブ・シャバ雪。紫外線・黄砂ワックス対策。</li>
+            <li><strong>釣り：</strong>渓流解禁（ヤマメ・イワナ）、乗っ込みマダイ、春告魚。</li>
+            <li><strong>水辺：</strong>雪解けスノーメルトで激流ラフティング最盛期。</li>
+            <li><strong>注意点：</strong>春一番の突風、朝晩の激しい冷え込み、花粉。</li>
+          </ul>
+        </div>
+
+        <div class="season-card summer">
+          <div class="season-tag">☀️ 夏 (6〜8月)</div>
+          <h3>台風スウェル・水遊び・高山</h3>
+          <ul>
+            <li><strong>マリン：</strong>サーフィン台風スウェル、キャニオニング、SUPヨガ。</li>
+            <li><strong>登山：</strong>北アルプス等の高山稜線縦走、高山植物。</li>
+            <li><strong>釣り：</strong>夜釣り（タチウオ・アジ）、清流アユ友釣り。</li>
+            <li><strong>注意点：</strong>午後のゲリラ豪雨・落雷、WBGT熱中症、ブヨ・アブ虫対策。</li>
+          </ul>
+        </div>
+
+        <div class="season-card autumn">
+          <div class="season-tag">🍁 秋 (9〜11月)</div>
+          <h3>年間ベストシーズン・爆釣</h3>
+          <ul>
+            <li><strong>クライミング：</strong>年間最高の乾燥フリクション。高難度ルートアタック期。</li>
+            <li><strong>釣り：</strong>青物（ブリ/カンパチ）、アオリイカなど全魚種荒食い期。</li>
+            <li><strong>キャンプ：</strong>紅葉、湿度が低く虫激減、焚き火が最も心地よい季節。</li>
+            <li><strong>注意点：</strong>日没の急激な早まり、10月下旬以降の防寒装備。</li>
+          </ul>
+        </div>
+
+        <div class="season-card winter">
+          <div class="season-tag">❄️ 冬 (12〜2月)</div>
+          <h3>極上パウダー・超透明度</h3>
+          <ul>
+            <li><strong>スノー：</strong>ハイシーズンのドライパウダーラン、バックカントリー。</li>
+            <li><strong>天体観測：</strong>水蒸気激減で年間最高の星空超透明度（オリオン座）。</li>
+            <li><strong>海・湖：</strong>日本海側大波サーフィン、氷上穴釣りワカサギ。</li>
+            <li><strong>注意点：</strong>ドライスーツ必須、雪山アイゼン・ピッケル、一酸化炭素警報機。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE & METEO INTEGRATION -->
+  <section class="section section-arch" id="architecture">
+    <div class="container">
+      <div class="arch-box">
+        <div class="arch-left">
+          <span class="section-pill">DATA INFRASTRUCTURE</span>
+          <h2 data-ja={copy.ja.archTitle} data-en={copy.en.archTitle}>{copy.ja.archTitle}</h2>
+          <p data-ja={copy.ja.archSubtitle} data-en={copy.en.archSubtitle}>{copy.ja.archSubtitle}</p>
+          <div class="arch-points">
+            <div class="arch-point">
+              <b>🛰️ Open-Meteo アンサンブル予報</b>
+              <p>ECMWF（欧州中期予報センター）、GFS（米海洋大気庁）、ICON（ドイツ気象庁）、JMA（気象庁）の全球モデルを統合。</p>
+            </div>
+            <div class="arch-point">
+              <b>⏱️ 1時間単位の超高解像度タイムライン</b>
+              <p>風速・突風比・波浪周期・相対湿度・雲量・気圧を1時間ごとの推移グラフで表示。</p>
+            </div>
+            <div class="arch-point">
+              <b>📍 全国主要拠点・遠征先プリセット</b>
+              <p>首都圏、関西、白馬、八丈島、富士山麓など、タップひとつで基準地と気象判定を切り替え可能。</p>
+            </div>
+          </div>
+        </div>
+        <div class="arch-right">
+          <div class="pipeline-card">
+            <div class="pipe-node">
+              <span class="pipe-badge">RAW DATA</span>
+              <b>Open-Meteo API</b>
+              <small>Wind, Gust, Swell, Tide, Pressure, WBGT</small>
+            </div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-node active">
+              <span class="pipe-badge">ENGINE</span>
+              <b>Outdoor-Cast Decision Core</b>
+              <small>18 Activity Specific Matrix Evaluation</small>
+            </div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-node success">
+              <span class="pipe-badge">ACTION</span>
+              <b>BEST / GO / CAUTION / ABORT</b>
+              <small>Field Recommendations & Safety Warning</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section section-faq" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-pill">FAQ</span>
+        <h2 data-ja={copy.ja.faqTitle} data-en={copy.en.faqTitle}>{copy.ja.faqTitle}</h2>
+      </div>
+
+      <div class="faq-accordion">
+        {faqList.map((item: any) => (
+          <details class="faq-item">
+            <summary>
+              <span data-ja={item.question_ja} data-en={item.question_en}>{item.question_ja}</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p data-ja={item.answer_ja} data-en={item.answer_en}>{item.answer_ja}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA SECTION -->
+  <section class="closing-section" id="demo">
+    <div class="container closing-inner">
+      <div class="closing-content">
+        <span class="closing-badge">OUTDOOR-CAST READY</span>
+        <h2 data-ja={copy.ja.ctaTitle} data-en={copy.en.ctaTitle}>{copy.ja.ctaTitle}</h2>
+        <p data-ja={copy.ja.ctaSubtitle} data-en={copy.en.ctaSubtitle}>{copy.ja.ctaSubtitle}</p>
+      </div>
+      <div class="closing-buttons">
+        <a class="btn-primary" href={appUrl} target="_blank" rel="noopener noreferrer">
+          <span data-ja={copy.ja.ctaBtn} data-en={copy.en.ctaBtn}>{copy.ja.ctaBtn}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn-secondary" href="/matrix">
+          <span data-ja="マトリクス仕様書を見る" data-en="View Full Matrix">マトリクス仕様書を見る</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Bilingual switch logic
+  const landing = document.querySelector<HTMLElement>(".outdoor-landing");
+  const setLanguage = (lang: "ja" | "en") => {
+    if (!landing) return;
+    landing.dataset.language = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll<HTMLElement>("[data-ja][data-en]").forEach((node) => {
+      node.textContent = node.dataset[lang] ?? "";
+      node.lang = lang;
+    });
+    document.querySelectorAll<HTMLElement>(".lang-switch button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+    });
+    localStorage.setItem("outdoorcast-language", lang);
+  };
+  const saved = localStorage.getItem("outdoorcast-language");
+  setLanguage(saved === "en" ? "en" : "ja");
+  document.querySelectorAll<HTMLButtonElement>(".lang-switch button").forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang === "en" ? "en" : "ja"));
+  });
+
+  // Interactive Simulation Data
+  interface SimData {
+    verdict: string;
+    score: number;
+    badgeClass: string;
+    m1: { name: string; val: string; sub: string; cls?: string };
+    m2: { name: string; val: string; sub: string; cls?: string };
+    m3: { name: string; val: string; sub: string; cls?: string };
+    m4: { name: string; val: string; sub: string; cls?: string };
+    advice: string;
+  }
+
+  const simulations: Record<string, SimData> = {
+    surfing: {
+      verdict: "【BEST 最高コンディション】",
+      score: 94,
+      badgeClass: "best",
+      m1: { name: "風向・風速", val: "北東 2.2 m/s", sub: "理想のオフショア (陸風)", cls: "text-green" },
+      m2: { name: "波高・周期", val: "1.8m / 11.4s", sub: "長周期うねり・胸〜頭", cls: "text-green" },
+      m3: { name: "潮汐 (Tide)", val: "大潮 ミドル", sub: "潮が動くゴールデンタイム" },
+      m4: { name: "海水温", val: "22.8 ℃", sub: "ジャージフル / スプリング可" },
+      advice: "面ツルで波の形が非常に美しく整っています。ダンパー化せずロングライド可能。午前11時頃にオンショアへシフト予報のため早めのエントリーが推奨されます。"
+    },
+    camp: {
+      verdict: "【CAUTION 突風警戒・注意】",
+      score: 48,
+      badgeClass: "caution",
+      m1: { name: "風速・突風", val: "8.5 m/s (Gust 12m/s)", sub: "テント倒壊・ポール破損リスク大", cls: "text-amber" },
+      m2: { name: "降水量", val: "0.0 mm/h", sub: "雨の心配はなし" },
+      m3: { name: "気温 (寒暖差)", val: "14℃ → 4℃ (夜間)", sub: "夜間の冷え込み大・防寒必須" },
+      m4: { name: "発雷確率", val: "5 % (低)", sub: "雷雲の接近なし" },
+      advice: "風速が8m/sを超えておりタープ設営は推奨しません。全ペグを30cm以上の鍛造ペグで深く打ち込み、風裏サイトへの移動、または焚き火の中止を強く推奨します。"
+    },
+    snow: {
+      verdict: "【BEST 極上ドライパウダー】",
+      score: 98,
+      badgeClass: "best",
+      m1: { name: "新雪量", val: "35 cm", sub: "夜間の大雪・ドライパウダー", cls: "text-green" },
+      m2: { name: "気温", val: "-8.4 ℃", sub: "雪質崩壊なし・極低温", cls: "text-green" },
+      m3: { name: "風速", val: "3.2 m/s", sub: "リフト全線通常運行" },
+      m4: { name: "視程", val: "&gt; 2000 m (快晴)", sub: "ホワイトアウトの心配なし" },
+      advice: "朝イチのファーストトラック狙いに最高の条件です。雪崩危険度指数は現在中程度（モデレート）。コース外滑走は厳禁、ヘルメットおよび防寒装備を万全に。"
+    },
+    climbing: {
+      verdict: "【BEST フリクション最高】",
+      score: 96,
+      badgeClass: "best",
+      m1: { name: "相対湿度", val: "32 %", sub: "岩肌完全乾燥・手汗ヌメりなし", cls: "text-green" },
+      m2: { name: "気温", val: "13.5 ℃", sub: "岩温適温・指先の吸い付き抜群", cls: "text-green" },
+      m3: { name: "前日降雨", val: "0.0 mm (完全乾燥)", sub: "岩の染み出しなし" },
+      m4: { name: "日照", val: "晴れ・薄曇り", sub: "直射日光による岩温上昇なし" },
+      advice: "ボルダリング・外岩ルートともに年間屈指のベストコンディション。カチ・スローパーともに最高の手応えが得られます。チョークの乗りも抜群です。"
+    },
+    fishing: {
+      verdict: "【GO 時合・荒食いチャンス】",
+      score: 88,
+      badgeClass: "best",
+      m1: { name: "気圧変化", val: "1006 hPa (急低下中)", sub: "低気圧接近で魚の活性が急上昇", cls: "text-green" },
+      m2: { name: "風速・波浪", val: "2.8 m/s / 0.8m", sub: "キャスト・船釣りともに好適" },
+      m3: { name: "潮汐", val: "中潮 (上げ3分)", sub: "マズメ時合と潮動きが合致" },
+      m4: { name: "降水量", val: "小雨 0.5 mm/h", sub: "水面警戒心が薄れる恵みの雨" },
+      advice: "低気圧接近に伴う気圧低下により、表層・中層ともに魚の捕食スイッチが入っています。風速が4m/sを超えた場合はキャスト精度が落ちるため注意してください。"
+    },
+    astronomy: {
+      verdict: "【BEST 満天の星空・新月】",
+      score: 95,
+      badgeClass: "best",
+      m1: { name: "全天雲量", val: "0 % (快晴)", sub: "雲の遮蔽なし", cls: "text-green" },
+      m2: { name: "月齢", val: "新月 (月明かり0%)", sub: "淡い星雲・天の川撮影に最適", cls: "text-green" },
+      m3: { name: "相対湿度", val: "48 %", sub: "夜露・レンズ結露リスク低" },
+      m4: { name: "大気シーイング", val: "極めて安定", sub: "星の瞬きが少なく高精細撮影可" },
+      advice: "天の川の銀河中心からアンドロメダ銀河まで肉眼で視認可能。深夜の冷え込みに備え、レンズヒーターと極厚ダウンジャケットをご用意ください。"
+    }
+  };
+
+  const simDisplay = document.getElementById("sim-display");
+  const simTabs = document.querySelectorAll<HTMLButtonElement>(".sim-tab");
+
+  simTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      simTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const key = tab.dataset.sim;
+      if (!key || !simulations[key] || !simDisplay) return;
+      const data = simulations[key];
+
+      simDisplay.innerHTML = `
+        <div class="sim-score-banner ${data.badgeClass}">
+          <div class="score-meta">
+            <span class="score-label">総合判定スコア</span>
+            <span class="score-verdict">${data.verdict}</span>
+          </div>
+          <div class="score-badge">${data.score} / 100</div>
+        </div>
+        <div class="sim-metrics-grid">
+          <div class="metric-card">
+            <span class="metric-name">${data.m1.name}</span>
+            <b class="metric-val ${data.m1.cls || ""}">${data.m1.val}</b>
+            <small class="metric-sub">${data.m1.sub}</small>
+          </div>
+          <div class="metric-card">
+            <span class="metric-name">${data.m2.name}</span>
+            <b class="metric-val ${data.m2.cls || ""}">${data.m2.val}</b>
+            <small class="metric-sub">${data.m2.sub}</small>
+          </div>
+          <div class="metric-card">
+            <span class="metric-name">${data.m3.name}</span>
+            <b class="metric-val ${data.m3.cls || ""}">${data.m3.val}</b>
+            <small class="metric-sub">${data.m3.sub}</small>
+          </div>
+          <div class="metric-card">
+            <span class="metric-name">${data.m4.name}</span>
+            <b class="metric-val ${data.m4.cls || ""}">${data.m4.val}</b>
+            <small class="metric-sub">${data.m4.sub}</small>
+          </div>
+        </div>
+        <div class="sim-advice-box">
+          <div class="advice-icon">💡</div>
+          <div class="advice-content">
+            <b>フィールドアドバイス：</b>
+            <p>${data.advice}</p>
+          </div>
+        </div>
+      `;
+    });
+  });
+
+  // Category filter for 18 activities
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".mfilter-btn");
+  const actCards = document.querySelectorAll<HTMLElement>(".act-card");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const category = btn.dataset.category;
+
+      actCards.forEach((card) => {
+        if (category === "all" || card.dataset.cat === category) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .outdoor-landing {
+    --green-600: #059669;
+    --green-500: #10b981;
+    --green-100: #d1fae5;
+    --green-50: #ecfdf5;
+    --sky-600: #0284c7;
+    --sky-500: #0ea5e9;
+    --sky-100: #e0f2fe;
+    --sky-50: #f0f9ff;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --amber-600: #d97706;
+    --amber-100: #fef3c7;
+    --red-600: #dc2626;
+    --red-100: #fee2e2;
+
+    color: light-dark(var(--slate-800), #f1f5f9);
+    background: light-dark(#ffffff, #090d16);
+    font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .container {
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  .hero-wrap {
+    padding: 72px 0 80px;
+    background: radial-gradient(circle at 80% 20%, light-dark(#ecfdf5, #0d261e) 0%, transparent 60%),
+                radial-gradient(circle at 10% 70%, light-dark(#f0f9ff, #0a1f33) 0%, transparent 50%);
+    border-bottom: 1px solid light-dark(var(--slate-200), #1e293b);
+  }
+
+  .hero-container {
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: light-dark(var(--green-50), #064e3b);
+    color: light-dark(var(--green-600), #34d399);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border: 1px solid light-dark(#a7f3d0, #047857);
+    margin-bottom: 20px;
+  }
+
+  .pulse-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 4.5vw, 56px);
+    line-height: 1.18;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+    color: light-dark(var(--slate-900), #ffffff);
+    margin: 0 0 20px;
+    white-space: pre-line;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: light-dark(var(--slate-600), #94a3b8);
+    margin: 0 0 32px;
+    max-width: 580px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3);
+    text-decoration: none !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(5, 150, 105, 0.4);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: light-dark(var(--slate-700), #e2e8f0) !important;
+    background: light-dark(#ffffff, #1e293b);
+    border: 1px solid light-dark(var(--slate-200), #334155);
+    text-decoration: none !important;
+    transition: background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: light-dark(var(--slate-50), #334155);
+  }
+
+  .btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: light-dark(var(--green-600), #34d399) !important;
+    text-decoration: none !important;
+  }
+
+  .hero-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .spec-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: light-dark(var(--slate-100), #1e293b);
+    color: light-dark(var(--slate-600), #cbd5e1);
+  }
+
+  /* SIMULATION WIDGET CARD */
+  .sim-card {
+    background: light-dark(#ffffff, #131c2e);
+    border: 1px solid light-dark(#cbd5e1, #1e293b);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+  }
+
+  .sim-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: light-dark(#f8fafc, #0b1324);
+    border-bottom: 1px solid light-dark(#e2e8f0, #1e293b);
+  }
+
+  .sim-window-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .sim-window-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .sim-window-dots i:nth-child(1) { background: #ef4444; }
+  .sim-window-dots i:nth-child(2) { background: #f59e0b; }
+  .sim-window-dots i:nth-child(3) { background: #10b981; }
+
+  .sim-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .sim-tag {
+    font-weight: 800;
+    color: var(--green-600);
+    letter-spacing: 0.05em;
+  }
+
+  .sim-loc {
+    color: var(--slate-500);
+  }
+
+  .sim-status-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green-600);
+  }
+
+  .dot-green {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  .sim-tabs {
+    display: flex;
+    overflow-x: auto;
+    padding: 8px 12px;
+    gap: 6px;
+    background: light-dark(#f1f5f9, #0f172a);
+    border-bottom: 1px solid light-dark(#e2e8f0, #1e293b);
+  }
+
+  .sim-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: light-dark(var(--slate-600), #94a3b8);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .sim-tab.active {
+    background: light-dark(#ffffff, #1e293b);
+    color: light-dark(var(--green-600), #34d399);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .sim-body {
+    padding: 20px;
+  }
+
+  .sim-score-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sim-score-banner.best {
+    background: light-dark(#ecfdf5, #064e3b);
+    border: 1px solid light-dark(#a7f3d0, #047857);
+  }
+
+  .sim-score-banner.caution {
+    background: light-dark(#fef3c7, #78350f);
+    border: 1px solid light-dark(#fde68a, #b45309);
+  }
+
+  .score-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .score-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: light-dark(var(--slate-500), #cbd5e1);
+  }
+
+  .score-verdict {
+    font-size: 15px;
+    font-weight: 800;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .score-badge {
+    font-size: 20px;
+    font-weight: 900;
+    color: light-dark(var(--green-600), #34d399);
+  }
+
+  .sim-score-banner.caution .score-badge {
+    color: light-dark(var(--amber-600), #f59e0b);
+  }
+
+  .sim-metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .metric-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: light-dark(var(--slate-50), #1e293b);
+    border: 1px solid light-dark(var(--slate-200), #334155);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .metric-name {
+    font-size: 10px;
+    color: var(--slate-500);
+    font-weight: 600;
+  }
+
+  .metric-val {
+    font-size: 14px;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .metric-val.text-green {
+    color: light-dark(var(--green-600), #34d399);
+  }
+
+  .metric-val.text-amber {
+    color: light-dark(var(--amber-600), #fbbf24);
+  }
+
+  .metric-sub {
+    font-size: 9px;
+    color: var(--slate-500);
+  }
+
+  .sim-advice-box {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: light-dark(#f0fdf4, #063d2e);
+    border: 1px solid light-dark(#bbf7d0, #047857);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .sim-advice-box b {
+    display: block;
+    color: light-dark(var(--green-600), #34d399);
+    margin-bottom: 2px;
+  }
+
+  .sim-advice-box p {
+    margin: 0;
+    color: light-dark(var(--slate-700), #e2e8f0);
+  }
+
+  .sim-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: light-dark(#f8fafc, #0b1324);
+    border-top: 1px solid light-dark(#e2e8f0, #1e293b);
+    font-size: 10px;
+    color: var(--slate-500);
+  }
+
+  .sim-link {
+    color: light-dark(var(--green-600), #34d399) !important;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+
+  /* SECTIONS COMMON */
+  .section {
+    padding: 88px 0;
+    border-bottom: 1px solid light-dark(var(--slate-200), #1e293b);
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 52px;
+  }
+
+  .section-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: light-dark(var(--green-50), #064e3b);
+    color: light-dark(var(--green-600), #34d399);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .section-pill.danger-pill {
+    background: light-dark(var(--red-100), #7f1d1d);
+    color: light-dark(var(--red-600), #f87171);
+  }
+
+  .section-head h2 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .section-head p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: light-dark(var(--slate-600), #94a3b8);
+    margin: 0;
+  }
+
+  /* COMPARISON GRID */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .comp-card {
+    border-radius: 16px;
+    padding: 32px;
+    background: light-dark(var(--slate-50), #131c2e);
+    border: 1px solid light-dark(var(--slate-200), #1e293b);
+  }
+
+  .comp-card.highlight {
+    background: light-dark(#ffffff, #0d261e);
+    border: 2px solid light-dark(var(--green-500), #059669);
+    box-shadow: 0 12px 36px rgba(5, 150, 105, 0.1);
+  }
+
+  .comp-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .comp-badge.general {
+    background: light-dark(var(--slate-200), #334155);
+    color: light-dark(var(--slate-700), #cbd5e1);
+  }
+
+  .comp-badge.outdoorcast {
+    background: #059669;
+    color: white;
+  }
+
+  .comp-scenario h4 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .comp-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--slate-500);
+    margin: 0 0 24px;
+  }
+
+  .comp-verdict {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .comp-verdict.danger {
+    background: light-dark(var(--red-100), #450a0a);
+    border: 1px solid light-dark(#fca5a5, #991b1b);
+  }
+
+  .comp-verdict.safe {
+    background: light-dark(var(--green-50), #064e3b);
+    border: 1px solid light-dark(#86efac, #047857);
+  }
+
+  .danger-title {
+    display: block;
+    font-weight: 800;
+    font-size: 13px;
+    color: light-dark(var(--red-600), #fca5a5);
+    margin-bottom: 8px;
+  }
+
+  .safe-title {
+    display: block;
+    font-weight: 800;
+    font-size: 13px;
+    color: light-dark(var(--green-600), #86efac);
+    margin-bottom: 8px;
+  }
+
+  .comp-verdict ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: light-dark(var(--slate-700), #e2e8f0);
+  }
+
+  /* HOW TO USE (簡単な使い方) */
+  .section-how-to-use {
+    background: light-dark(#f8fafc, #0b1220);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .step-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .step-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .step-card.highlight {
+    border-color: var(--color-brand);
+    background: light-dark(#ffffff, #0d261e);
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.12);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .step-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    background: var(--gradient-brand-soft);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+  }
+
+  .step-badge.plus {
+    background: #059669;
+    color: white;
+  }
+
+  .step-icon {
+    font-size: 28px;
+  }
+
+  .step-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .step-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-muted);
+    margin: 0 0 16px;
+    flex: 1;
+  }
+
+  .step-tip {
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 8px 12px;
+    background: light-dark(#f1f5f9, #1a2538);
+    border-radius: var(--radius-sm);
+    color: light-dark(var(--slate-700), #cbd5e1);
+  }
+
+  /* PWA GUIDE BOX */
+  .pwa-guide-box {
+    background: light-dark(#ffffff, #111a2d);
+    border: 2px solid light-dark(var(--green-500), #059669);
+    border-radius: var(--radius-lg);
+    padding: 40px 36px;
+    box-shadow: 0 12px 36px rgba(5, 150, 105, 0.1);
+  }
+
+  .pwa-guide-top {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 32px;
+  }
+
+  .pwa-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: light-dark(var(--green-50), #064e3b);
+    color: light-dark(var(--green-600), #34d399);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .pwa-guide-top h3 {
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+
+  .pwa-guide-top p {
+    font-size: 14px;
+    color: var(--color-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .pwa-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .pwa-guide-col {
+    background: light-dark(var(--slate-50), #162035);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+  }
+
+  .device-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: light-dark(#ffffff, #1e293b);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    margin-bottom: 16px;
+    color: var(--color-text);
+  }
+
+  .device-pill.perk {
+    background: var(--gradient-brand-soft);
+    color: var(--color-brand);
+    border-color: var(--color-brand-soft);
+  }
+
+  .pwa-steps-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: light-dark(var(--slate-700), #e2e8f0);
+  }
+
+  .pwa-steps-list a {
+    color: var(--color-brand);
+    text-decoration: underline;
+  }
+
+  .pwa-perks-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: light-dark(var(--slate-700), #e2e8f0);
+  }
+
+  .pwa-action-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pwa-note {
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  /* KEY FEATURES */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .feature-item {
+    background: light-dark(#ffffff, #131c2e);
+    border: 1px solid light-dark(var(--slate-200), #1e293b);
+    border-radius: 14px;
+    padding: 28px 22px;
+  }
+
+  .feature-num {
+    font-size: 24px;
+    font-weight: 900;
+    color: light-dark(var(--green-600), #34d399);
+    margin-bottom: 16px;
+    font-family: monospace;
+  }
+
+  .feature-item h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .feature-item p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: light-dark(var(--slate-600), #94a3b8);
+    margin: 0;
+  }
+
+  /* 18 ACTIVITIES MATRIX */
+  .matrix-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .mfilter-btn {
+    border: 1px solid light-dark(var(--slate-200), #334155);
+    background: light-dark(#ffffff, #1e293b);
+    color: light-dark(var(--slate-700), #cbd5e1);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mfilter-btn.active {
+    background: #059669;
+    color: #ffffff;
+    border-color: #059669;
+  }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .act-card {
+    background: light-dark(#ffffff, #131c2e);
+    border: 1px solid light-dark(var(--slate-200), #1e293b);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .act-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .act-icon {
+    font-size: 32px;
+  }
+
+  .act-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 2px;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .act-header small {
+    font-weight: normal;
+    font-size: 12px;
+    color: var(--slate-500);
+  }
+
+  .act-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .cat-snow { background: #e0f2fe; color: #0369a1; }
+  .cat-marine { background: #e0f7fa; color: #00695c; }
+  .cat-mountain { background: #dcfce7; color: #15803d; }
+  .cat-sky { background: #ede9fe; color: #6d28d9; }
+  .cat-optics { background: #fef3c7; color: #b45309; }
+  .cat-road { background: #ffedd5; color: #c2410c; }
+
+  .act-params {
+    font-size: 12px;
+    color: light-dark(var(--slate-600), #94a3b8);
+    background: light-dark(var(--slate-50), #1e293b);
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  .act-box {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .act-box.best {
+    background: light-dark(#ecfdf5, #064e3b);
+    border-left: 3px solid #10b981;
+  }
+
+  .act-box.danger {
+    background: light-dark(#fef2f2, #450a0a);
+    border-left: 3px solid #ef4444;
+  }
+
+  .box-label {
+    display: block;
+    font-weight: 800;
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .act-box.best .box-label { color: #059669; }
+  .act-box.danger .box-label { color: #dc2626; }
+
+  .act-box p {
+    margin: 0;
+    color: light-dark(var(--slate-700), #e2e8f0);
+  }
+
+  .matrix-cta-bar {
+    margin-top: 40px;
+    text-align: center;
+    background: light-dark(var(--slate-50), #1e293b);
+    border: 1px solid light-dark(var(--slate-200), #334155);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .matrix-cta-bar p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .btn-matrix-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: #059669;
+    color: white !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+
+  /* HAZARD REVERSE ENGINE */
+  .hazard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .hazard-card {
+    background: light-dark(#ffffff, #131c2e);
+    border: 1px solid light-dark(var(--slate-200), #1e293b);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .hazard-card.danger-high {
+    border-color: #ef4444;
+    background: light-dark(#fff5f5, #221010);
+  }
+
+  .hazard-badge {
+    font-size: 13px;
+    font-weight: 800;
+    color: light-dark(var(--slate-900), #ffffff);
+    margin-bottom: 8px;
+  }
+
+  .hazard-card h4 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #dc2626;
+    margin: 0 0 10px;
+  }
+
+  .hazard-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: light-dark(var(--slate-700), #cbd5e1);
+    margin: 0 0 12px;
+  }
+
+  .hazard-note {
+    font-size: 11px;
+    color: var(--slate-500);
+    background: light-dark(var(--slate-100), #1e293b);
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+
+  /* FOUR SEASONS */
+  .seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .season-card {
+    background: light-dark(#ffffff, #131c2e);
+    border: 1px solid light-dark(var(--slate-200), #1e293b);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .season-card.spring { border-top: 4px solid #f472b6; }
+  .season-card.summer { border-top: 4px solid #38bdf8; }
+  .season-card.autumn { border-top: 4px solid #f59e0b; }
+  .season-card.winter { border-top: 4px solid #6366f1; }
+
+  .season-tag {
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .season-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 14px;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .season-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: light-dark(var(--slate-600), #cbd5e1);
+  }
+
+  /* ARCHITECTURE */
+  .arch-box {
+    background: light-dark(var(--slate-50), #131c2e);
+    border: 1px solid light-dark(var(--slate-200), #1e293b);
+    border-radius: 18px;
+    padding: 44px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .arch-points {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .arch-point b {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .arch-point p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--slate-500);
+  }
+
+  .pipeline-card {
+    background: light-dark(#ffffff, #0f172a);
+    border: 1px solid light-dark(var(--slate-200), #334155);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .pipe-node {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    background: light-dark(var(--slate-50), #1e293b);
+    border: 1px solid light-dark(var(--slate-200), #334155);
+    text-align: center;
+  }
+
+  .pipe-node.active {
+    border-color: #059669;
+    background: light-dark(#ecfdf5, #064e3b);
+  }
+
+  .pipe-node.success {
+    border-color: #0284c7;
+    background: light-dark(#f0f9ff, #0a2540);
+  }
+
+  .pipe-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #059669;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .pipe-node b {
+    display: block;
+    font-size: 14px;
+  }
+
+  .pipe-node small {
+    display: block;
+    font-size: 10px;
+    color: var(--slate-500);
+  }
+
+  .pipe-arrow {
+    font-size: 18px;
+    color: var(--green-600);
+    font-weight: bold;
+  }
+
+  /* FAQ */
+  .faq-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: light-dark(#ffffff, #131c2e);
+    border: 1px solid light-dark(var(--slate-200), #1e293b);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .faq-item summary {
+    padding: 18px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: light-dark(var(--slate-900), #ffffff);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    font-size: 20px;
+    color: #059669;
+    font-weight: 400;
+    transition: transform 0.2s;
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding: 0 22px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: light-dark(var(--slate-600), #cbd5e1);
+  }
+
+  .faq-answer p {
+    margin: 0;
+  }
+
+  /* CLOSING SECTION */
+  .closing-section {
+    padding: 72px 0;
+    background: linear-gradient(135deg, #064e3b 0%, #0c4a6e 100%);
+    color: white;
+  }
+
+  .closing-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .closing-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #34d399;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+
+  .closing-content h2 {
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    margin: 0 0 10px;
+    color: #ffffff;
+  }
+
+  .closing-content p {
+    font-size: 15px;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .closing-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .comparison-grid, .arch-box, .pwa-columns {
+      grid-template-columns: 1fr;
+    }
+    .steps-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .features-grid, .seasons-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .activities-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .closing-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-wrap {
+      padding: 48px 0;
+    }
+    .steps-grid, .features-grid, .seasons-grid, .activities-grid {
+      grid-template-columns: 1fr;
+    }
+    .sim-metrics-grid {
+      grid-template-columns: 1fr;
+    }
+    .closing-buttons {
+      flex-direction: column;
+      width: 100%;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,695 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Outdoor-Cast",
+    "description": "全18アクティビティ特化・総合アウトドア気象判定プラットフォーム",
+    "author": "Outdoor-Cast Team"
+  },
+  "settings": {
+    "title": "Outdoor-Cast",
+    "tagline": "気象がすべてを決める、すべてのアウトドアへ。18アクティビティ特化のリアルタイム気象判定エンジン"
+  },
+  "blockTypes": [
+    {
+      "slug": "marketing_hero",
+      "label": "Hero",
+      "description": "A prominent page introduction with optional calls to action and media",
+      "category": "Marketing",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "anchor_id",
+              "label": "Anchor ID",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            },
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "subheadline",
+              "label": "Subheadline",
+              "type": "text"
+            },
+            {
+              "slug": "primary_cta_label",
+              "label": "Primary CTA label",
+              "type": "string"
+            },
+            {
+              "slug": "primary_cta_url",
+              "label": "Primary CTA URL",
+              "type": "string"
+            },
+            {
+              "slug": "secondary_cta_label",
+              "label": "Secondary CTA label",
+              "type": "string"
+            },
+            {
+              "slug": "secondary_cta_url",
+              "label": "Secondary CTA URL",
+              "type": "string"
+            },
+            {
+              "slug": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "slug": "centered",
+              "label": "Center the layout",
+              "type": "boolean",
+              "defaultValue": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_features",
+      "label": "Features",
+      "description": "A grid of product or service features",
+      "category": "Marketing",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "anchor_id",
+              "label": "Anchor ID",
+              "type": "string"
+            },
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "subheadline",
+              "label": "Subheadline",
+              "type": "text"
+            },
+            {
+              "slug": "features",
+              "label": "Features",
+              "type": "repeater",
+              "validation": {
+                "minItems": 1,
+                "maxItems": 12,
+                "subFields": [
+                  {
+                    "slug": "icon",
+                    "label": "Icon",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "title",
+                    "label": "Title",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "description",
+                    "label": "Description",
+                    "type": "text",
+                    "required": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_testimonials",
+      "label": "Testimonials",
+      "description": "Customer quotes and social proof",
+      "category": "Marketing",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "anchor_id",
+              "label": "Anchor ID",
+              "type": "string"
+            },
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "testimonials",
+              "label": "Testimonials",
+              "type": "repeater",
+              "validation": {
+                "minItems": 1,
+                "maxItems": 8,
+                "subFields": [
+                  {
+                    "slug": "quote",
+                    "label": "Quote",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "slug": "author",
+                    "label": "Author",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "role",
+                    "label": "Role",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "company",
+                    "label": "Company",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "avatar",
+                    "label": "Avatar",
+                    "type": "image"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_pricing",
+      "label": "Pricing",
+      "description": "Pricing tiers and plans",
+      "category": "Marketing",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "anchor_id",
+              "label": "Anchor ID",
+              "type": "string"
+            },
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "plans",
+              "label": "Plans",
+              "type": "repeater",
+              "validation": {
+                "minItems": 1,
+                "maxItems": 4,
+                "subFields": [
+                  {
+                    "slug": "name",
+                    "label": "Name",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "price",
+                    "label": "Price",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "period",
+                    "label": "Period",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "description",
+                    "label": "Description",
+                    "type": "text"
+                  },
+                  {
+                    "slug": "features",
+                    "label": "Features",
+                    "type": "text"
+                  },
+                  {
+                    "slug": "cta_label",
+                    "label": "CTA label",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "cta_url",
+                    "label": "CTA URL",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "highlighted",
+                    "label": "Highlighted",
+                    "type": "boolean",
+                    "defaultValue": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_faq",
+      "label": "FAQ",
+      "description": "Frequently asked questions and answers",
+      "category": "Marketing",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "anchor_id",
+              "label": "Anchor ID",
+              "type": "string"
+            },
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "items",
+              "label": "Items",
+              "type": "repeater",
+              "validation": {
+                "minItems": 1,
+                "maxItems": 12,
+                "subFields": [
+                  {
+                    "slug": "question",
+                    "label": "Question",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "answer",
+                    "label": "Answer",
+                    "type": "text",
+                    "required": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "outdoor_landing",
+      "label": "Outdoor-Cast Landing Page",
+      "description": "Editable bilingual content and settings for the Outdoor-Cast home page",
+      "category": "Product",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "app_url",
+              "label": "App Launch URL",
+              "type": "string",
+              "defaultValue": "http://localhost:3000",
+              "validation": {
+                "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+              }
+            },
+            {
+              "slug": "hero_headline_ja",
+              "label": "Hero headline (Japanese)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "hero_headline_en",
+              "label": "Hero headline (English)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "hero_intro_ja",
+              "label": "Hero introduction (Japanese)",
+              "type": "text"
+            },
+            {
+              "slug": "hero_intro_en",
+              "label": "Hero introduction (English)",
+              "type": "text"
+            },
+            {
+              "slug": "features",
+              "label": "Core Features",
+              "type": "repeater",
+              "validation": {
+                "minItems": 1,
+                "maxItems": 8,
+                "subFields": [
+                  {
+                    "slug": "title_ja",
+                    "label": "Title (Japanese)",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "title_en",
+                    "label": "Title (English)",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "description_ja",
+                    "label": "Description (Japanese)",
+                    "type": "text"
+                  },
+                  {
+                    "slug": "description_en",
+                    "label": "Description (English)",
+                    "type": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "faq",
+              "label": "Frequently asked questions",
+              "type": "repeater",
+              "validation": {
+                "minItems": 1,
+                "maxItems": 12,
+                "subFields": [
+                  {
+                    "slug": "question_ja",
+                    "label": "Question (Japanese)",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "question_en",
+                    "label": "Question (English)",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "answer_ja",
+                    "label": "Answer (Japanese)",
+                    "type": "text"
+                  },
+                  {
+                    "slug": "answer_en",
+                    "label": "Answer (English)",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Page title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "marketing_hero",
+              "marketing_features",
+              "marketing_testimonials",
+              "marketing_pricing",
+              "marketing_faq",
+              "outdoor_landing"
+            ],
+            "maxItems": 20
+          }
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary Navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "特徴・強み",
+          "url": "/#features"
+        },
+        {
+          "type": "custom",
+          "label": "かんたん使い方",
+          "url": "/#how-to-use"
+        },
+        {
+          "type": "custom",
+          "label": "18アクティビティ",
+          "url": "/#activities"
+        },
+        {
+          "type": "custom",
+          "label": "危険判定基準",
+          "url": "/#safety"
+        },
+        {
+          "type": "custom",
+          "label": "完全マトリクス表",
+          "url": "/matrix"
+        },
+        {
+          "type": "custom",
+          "label": "料金プラン",
+          "url": "/pricing"
+        },
+        {
+          "type": "custom",
+          "label": "よくある質問",
+          "url": "/#faq"
+        }
+      ]
+    },
+    {
+      "name": "footer_product",
+      "label": "Footer: Product",
+      "items": [
+        {
+          "type": "custom",
+          "label": "特徴・機能",
+          "url": "/#features"
+        },
+        {
+          "type": "custom",
+          "label": "3ステップ使い方",
+          "url": "/#how-to-use"
+        },
+        {
+          "type": "custom",
+          "label": "18種目判定一覧",
+          "url": "/#activities"
+        },
+        {
+          "type": "custom",
+          "label": "危険中止ライン逆引き",
+          "url": "/#safety"
+        },
+        {
+          "type": "custom",
+          "label": "完全版マトリクス表",
+          "url": "/matrix"
+        }
+      ]
+    },
+    {
+      "name": "footer_company",
+      "label": "Footer: Company",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Outdoor-Castについて",
+          "url": "/#about"
+        },
+        {
+          "type": "custom",
+          "label": "Open-Meteo 気象API連携",
+          "url": "/#architecture"
+        },
+        {
+          "type": "custom",
+          "label": "安全基準と免責方針",
+          "url": "/#disclaimer"
+        },
+        {
+          "type": "custom",
+          "label": "お問い合わせ・提携",
+          "url": "/contact"
+        }
+      ]
+    },
+    {
+      "name": "footer_support",
+      "label": "Footer: Support",
+      "items": [
+        {
+          "type": "custom",
+          "label": "よくある質問 (FAQ)",
+          "url": "/#faq"
+        },
+        {
+          "type": "custom",
+          "label": "料金プラン (完全無料)",
+          "url": "/pricing"
+        },
+        {
+          "type": "custom",
+          "label": "無料Webアプリ起動",
+          "url": "https://outdoor-cast.pages.dev/"
+        },
+        {
+          "type": "custom",
+          "label": "マトリクス仕様書",
+          "url": "/matrix"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Outdoor-Cast | 18アクティビティ特化・総合アウトドア気象判定プラットフォーム",
+          "content": [
+            {
+              "_type": "outdoor_landing",
+              "_version": 1,
+              "_key": "outdoor-home-v1",
+              "app_url": "https://outdoor-cast.pages.dev/",
+              "hero_headline_ja": "「雨か晴れか」ではなく、\n「決行か、中止か」を導く。",
+              "hero_headline_en": "Don't just check the weather.\nKnow if your activity is a GO or NO-GO.",
+              "hero_intro_ja": "風向・風速・うねり周期・気圧変化・雲量・視程・河川水位・暑さ指数(WBGT)・雪質。全18種のアウトドアアクティビティ別に、命運を分ける気象要因を精密スコアリングする特化型プラットフォーム。",
+              "hero_intro_en": "Wind speed, gusts, swell period, pressure drops, cloud cover, visibility, and WBGT. Specialized real-time decision engine evaluating 18 outdoor activities against high-precision meteorological criteria.",
+              "features": [
+                {
+                  "title_ja": "18種目特化の多変数気象判定",
+                  "title_en": "18 Activity-Specific Multi-Variable Matrix",
+                  "description_ja": "スノー、マリン、山岳、スカイ、光学・自然観察、陸上の6カテゴリ18種目。降雨有無だけでなく、風速・波浪周期・湿度・大気シーイングまで多角的に解析。",
+                  "description_en": "Covers 18 sports across 6 categories: Snow, Marine, Mountain, Sky, Optics, and Land. Evaluates subtle conditions like wave period, humidity, seeing, and wind."
+                },
+                {
+                  "title_ja": "命を守る逆引き危険・中止判定エンジン",
+                  "title_en": "Critical Risk & Abort Decision Engine",
+                  "description_ja": "突風8m/sでのSUP沖漂流・テント倒壊、稜線風速15m/sでの登山低体温症、落雷警報など、アクティビティ固有の『即座の中止ライン』を即時警告。",
+                  "description_en": "Immediate warning triggers for critical abort thresholds: SUP offshore drift, tent pole collapse, alpine hypothermia wind, lightning strikes, and flash flood risks."
+                },
+                {
+                  "title_ja": "春夏秋冬 四季変動マスター",
+                  "title_en": "Four Seasons Condition & Gear Master",
+                  "description_ja": "季節によるターゲット獲物・雪質変化・必要装備（ドライスーツ・薪ストーブ・アイゼン等）を完全網羅。最適なシーズンと持ち物がひと目で分かります。",
+                  "description_en": "Year-round seasonal guide covering peak targets, condition transitions, and mandatory safety gear (drysuits, crampons, carbon monoxide detectors)."
+                },
+                {
+                  "title_ja": "Open-Meteo 高精度気象データ連携",
+                  "title_en": "Open-Meteo High-Resolution Integration",
+                  "description_ja": "ECMWF・GFS・ICONなど高解像度気象モデルと連携し、1時間ごとの詳細な時系列データを提供。全国の拠点・遠征先を即座に切り替え可能。",
+                  "description_en": "Powered by Open-Meteo ensemble forecasts with 1-hour resolution. Instant switching between base locations and outdoor spots across Japan."
+                }
+              ],
+              "faq": [
+                {
+                  "question_ja": "一般的な天気予報アプリと何が違うのですか？",
+                  "question_en": "How is Outdoor-Cast different from standard weather apps?",
+                  "answer_ja": "一般の天気アプリは「晴れ・曇り・雨」と大まかな気温しか伝えません。しかしアウトドアでは「晴れていても沖風6m/sでSUPは漂流事故になる」「雨が止んでも上流増水でキャニオニングは即死の危険がある」「湿度30%の乾燥時にボルダリングのフリクションが最高になる」といったアクティビティ固有の要因が決定打となります。Outdoor-Castはこれらを18種目ごとに専門判定します。",
+                  "answer_en": "General weather apps only provide broad icons like sunny or rainy. In outdoor activities, specific micro-variables dictate life or death: offshore wind causing SUP drift, upstream rainfall causing flash floods in canyons, or low humidity giving rock climbers maximum friction. Outdoor-Cast evaluates these exact criteria per sport."
+                },
+                {
+                  "question_ja": "どのような気象データをもとに判定していますか？",
+                  "question_en": "What meteorological data sources are used?",
+                  "answer_ja": "Open-Meteo APIを通じて、ECMWFやGFSなどの世界最高峰の数値予報モデルから、地上風速・突風(ガスト)・波高・うねり周期・気圧・雲量・視程・相対湿度・降水量・気温・暑さ指数(WBGT)などを取得し、独自のマトリクスアルゴリズムでスコアリングしています。",
+                  "answer_en": "We integrate with Open-Meteo API to ingest high-resolution data from global models including ECMWF and GFS, covering wind speed, gusts, wave height, swell period, barometric pressure, cloud cover, visibility, humidity, precipitation, and WBGT."
+                },
+                {
+                  "question_ja": "アプリはスマートフォンでも利用できますか？",
+                  "question_en": "Can Outdoor-Cast be used on mobile devices?",
+                  "answer_ja": "はい。PWA（Progressive Web App）およびレスポンシブWebに対応しており、スマートフォンやタブレットのブラウザからネイティブアプリ感覚で快適に操作できます。電波の届きにくい山間部や海辺でも素早く確認できる軽量設計です。",
+                  "answer_en": "Yes! Outdoor-Cast is built as a responsive PWA that runs smoothly on any smartphone or tablet browser with minimal network footprint for field reliability."
+                },
+                {
+                  "question_ja": "判定基準は独自にカスタマイズできますか？",
+                  "question_en": "Can I customize the criteria and thresholds?",
+                  "answer_ja": "はい。自身のスキルレベル（初級者・中級者・上級者）や所持している装備（冬山完全装備、セミドライスーツ等）に応じて、許容できる風速や波高のしきい値を調整できます。",
+                  "answer_en": "Yes. Thresholds can be tailored according to skill levels (beginner, intermediate, expert) and available equipment (hard shell gear, drysuit, etc.)."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "matrix",
+        "slug": "matrix",
+        "status": "published",
+        "data": {
+          "title": "全18種目 天候左右要因 & 季節別変動マスターマトリクス",
+          "content": [
+            {
+              "_type": "marketing_hero",
+              "_version": 1,
+              "_key": "matrix-hero-v1",
+              "anchor_id": "top",
+              "headline": "18アクティビティ完全マスターマトリクス",
+              "subheadline": "気象パラメータ（風・波・雨・気圧・雲量・視程・気温）別の最適条件・危険中止ライン、および四季ごとのコンディション・必須装備一覧表。",
+              "centered": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

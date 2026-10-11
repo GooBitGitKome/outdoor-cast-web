@@ -1,0 +1,588 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import Base from "../layouts/Base.astro";
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "matrix");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const defaultDescription = "Outdoor-Cast 全18アクティビティ網羅：天候・環境左右要因判定基準＆四季別変動マスターマトリクス完全版";
+const seo = page ? getSeoMeta(page, { siteUrl: Astro.url.origin, path: "/matrix", defaultDescription }) : null;
+
+const matrix1 = [
+  {
+    cat: "スノー",
+    act: "スノースポーツ (スキー / スノーボード)",
+    factors: "新雪量、気温、風速、視程、降雨",
+    optimal: "・気温：-10℃〜-3℃（ドライパウダー）\n・新雪：20〜40cm\n・風速：< 5m/s、高視程",
+    danger: "・降雨（雪質崩壊、浸水）\n・風速 > 12〜15m/s（リフト運休）\n・ホワイトアウト（視程 < 50m）\n・急な昇温（雪崩リスク急増）"
+  },
+  {
+    cat: "マリン・ウォーター",
+    act: "サーフィン",
+    factors: "風向・風速、波高・周期、うねり方向、潮汐",
+    optimal: "・風：穏やかなオフショア（陸風）\n・波高：胸〜頭（周期 9〜14秒）\n・潮：ミドルタイド（潮が動く時間）",
+    danger: "・強オンショア（波が潰れる）\n・クローズアウト（波高大・ダンパー）\n・台風直撃、落雷、離岸流"
+  },
+  {
+    cat: "マリン・ウォーター",
+    act: "釣り (海・川・湖)",
+    factors: "風速、降雨（増水・濁り）、波浪、気圧、潮汐、水温",
+    optimal: "・風速：< 3〜4m/s\n・潮：大潮・中潮（上げ3分・下げ7分）\n・気圧：低下時（魚の活性UP）",
+    danger: "・風速 > 7〜8m/s（キャスト不可・船止め）\n・波高 > 2.0m（磯・堤防波被り転落）\n・豪雨による激流・泥濁り、落雷"
+  },
+  {
+    cat: "マリン・ウォーター",
+    act: "SUP (スタンドアップパドル)",
+    factors: "風速・風向、波高、うねり、潮汐",
+    optimal: "・風速：< 3m/s（微風・凪）\n・面ツル（フラットウォーター）",
+    danger: "・風速 > 5〜6m/s（沖へのオフショア漂流事故）\n・うねり・白波"
+  },
+  {
+    cat: "マリン・ウォーター",
+    act: "ダイビング / シュノーケリング",
+    factors: "波高、うねり、風向、潮流、降雨（透明度）",
+    optimal: "・波高：< 1.0m、穏やかな潮\n・透明度 > 15〜20m、晴天",
+    danger: "・波高 > 1.5〜2.0m、高いうねり\n・激流（カレント）、降雨後の濁流流入"
+  },
+  {
+    cat: "マリン・ウォーター",
+    act: "カヤック / ラフティング / キャニオニング",
+    factors: "上流降雨量、河川水位、ダム放流、風",
+    optimal: "・適度な水量、晴天〜曇天\n・風速：< 4m/s",
+    danger: "・上流の豪雨・急激な増水（鉄砲水）\n・ダム放流、ダム湖の突風"
+  },
+  {
+    cat: "マリン・ウォーター",
+    act: "セーリング / ヨット",
+    factors: "風速・風向、突風、波高",
+    optimal: "・安定した風速：4〜8m/s\n・周期の長い穏やかな波",
+    danger: "・無風（デッドカーム：航行不可）\n・風速 > 12〜15m/s、急激な突風（転覆リスク）"
+  },
+  {
+    cat: "山岳・アウトドア",
+    act: "キャンプ",
+    factors: "降雨、風速・突風、気温（寒暖差）、落雷",
+    optimal: "・晴れ〜薄曇り、風速 < 3m/s\n・適温（15〜22℃）",
+    danger: "・風速 > 8〜10m/s（テント倒壊・ポール破損）\n・豪雨（サイト冠水、土砂崩れ）、落雷"
+  },
+  {
+    cat: "山岳・アウトドア",
+    act: "クライミング (外岩 / ボルダリング)",
+    factors: "湿度、降雨、気温（岩肌の温度・フリクション）",
+    optimal: "・湿度 < 50%（乾燥）、気温 10〜18℃\n・前日・当日ともに完全乾燥",
+    danger: "・降雨・結露（滑落危険、ホールド破損）\n・高温多湿（手汗でヌメり登攀不能）"
+  },
+  {
+    cat: "山岳・アウトドア",
+    act: "登山 / トレッキング",
+    factors: "風速、降雨、気温、視程、落雷、降雪",
+    optimal: "・高気圧圏内、微風、高視程\n・稜線風速 < 5m/s",
+    danger: "・稜線風速 > 15m/s（滑落・低体温症）\n・豪雨、雷雲（即座の避難必須）、ホワイトアウト"
+  },
+  {
+    cat: "スカイ",
+    act: "パラグライダー / ハンググライダー",
+    factors: "風速・風向、突風（ガスト）、上昇気流、降雨",
+    optimal: "・向かい風 2〜5m/s（一定方向）\n・安定した適度なサーマル",
+    danger: "・風速 > 6〜7m/s、風向反転・横風\n・ガスト比 > 1.5、降雨、積乱雲接近"
+  },
+  {
+    cat: "スカイ",
+    act: "熱気球",
+    factors: "風速、地表逆転層、降雨、垂直気流",
+    optimal: "・風速 < 3m/s（早朝の凪・微風）\n・大気安定",
+    danger: "・風速 > 4m/s、日照による熱上昇気流、雨天"
+  },
+  {
+    cat: "スカイ",
+    act: "ドローン空撮",
+    factors: "風速・突風、降雨、気温",
+    optimal: "・風速 < 4m/s、晴天、適温",
+    danger: "・風速 > 7〜8m/s（姿勢制御不能・ロスト）\n・雨天（電子機器浸水）、0℃未満（急激な電圧降下）"
+  },
+  {
+    cat: "光学・自然観察",
+    act: "天体観測 / 星空撮影",
+    factors: "雲量、湿度、気流（シーイング）、月齢",
+    optimal: "・雲量 0〜10%（快晴）、低湿度\n・新月期（月明かりなし）",
+    danger: "・全天雲量 > 30%、高湿度（結露）\n・満月期（淡い星・星雲が見えない）"
+  },
+  {
+    cat: "光学・自然観察",
+    act: "雲海鑑賞",
+    factors: "湿度、放射冷却、風速、前日の雨、寒暖差",
+    optimal: "・前日雨＋当日晴天、風速 < 2m/s\n・早朝の激しい冷え込み",
+    danger: "・強風（雲が散る）、低湿度、雨天、寒暖差不足"
+  },
+  {
+    cat: "陸上・ロード",
+    act: "ゴルフ",
+    factors: "降雨、風速、落雷、気温・霜",
+    optimal: "・微風（< 3m/s）、晴天〜曇天、適温",
+    danger: "・落雷警報（即時プレー中断・待避義務）\n・豪雨（グリーン冠水）、降雪・凍結"
+  },
+  {
+    cat: "陸上・ロード",
+    act: "ロードバイク / ツーリング",
+    factors: "降雨（路面状況）、横風、気温",
+    optimal: "・ドライ路面、風速 < 4m/s、適温",
+    danger: "・ウェット路面（スリップ、制動距離2倍）\n・横風 > 8m/s（大型車離合時の突風転倒）"
+  },
+  {
+    cat: "陸上・ロード",
+    act: "トレイルラン / マラソン",
+    factors: "暑さ指数 (WBGT)、降雨（泥濘）、風速",
+    optimal: "・気温 10〜15℃、曇天、ドライ路面",
+    danger: "・WBGT > 28〜31℃（熱中症厳重警戒）\n・豪雨によるトレイル崩落・スリップ"
+  }
+];
+
+const matrix2 = [
+  {
+    act: "スノースポーツ",
+    spring: "【春スキー・コブ・パーク】\n雪質：シャバ雪・ザラメ雪。朝硬く昼緩む。薄着OK、紫外線・黄砂ワックス対策。",
+    summer: "【オフシーズン / オフトレ】\nサマーゲレンデ（プラスノー）、室内ゲレンデ、ジャンプ施設、南半球遠征。",
+    autumn: "【アーリーシーズン (11月〜)】\n人工降雪機メイン、足慣らし。コース限定オープン。ブッシュ・小石露出注意。",
+    winter: "【ハイシーズン (厳冬期)】\n雪質：極上ドライパウダー。パウダーラン・バックカントリー。極低温防寒、猛吹雪・雪崩警戒。"
+  },
+  {
+    act: "サーフィン",
+    spring: "【寒暖差と風の乱れ】\n低気圧通過でサイズアップ。風向き不安定、日替わり。水温まだ冷たい（フルスーツ3〜5mm）。",
+    summer: "【台風スウェル・南うねり】\n太平洋側南向きがメイン。水温高くタッパー・短パン可。混雑ピーク、急な大波注意。",
+    autumn: "【年間ベストシーズン】\n台風スウェル＋心地よいオフショア。波の形が美しく整う。水温残る（ジャージフル3mm）。",
+    winter: "【日本海側ハイシーズン】\n冬型気圧配置で日本海に大波。太平洋側は強い陸風で小波。極寒（セミドライ5/3mm、ブーツ）。"
+  },
+  {
+    act: "釣り (海・川・湖)",
+    spring: "【乗っ込み・春告魚・解禁】\n海：マダイ/クロダイ、メバル、親アオリイカ。淡水：ヤマメ・イワナ（渓流解禁）。三寒四温で日ムラ大、春一番注意。",
+    summer: "【数釣り・夜釣り・夏魚】\n海：キス、アジ/サバ、タコ、夜タチウオ。淡水：アユ（友釣り）、ナマズ。日中は深場へ、朝夕マズメ・夜が主。",
+    autumn: "【年間最大の爆釣期】\n海：青物（ブリ/カンパチ）、新子アオリイカ、シーバス、ヒラメ。淡水：バス荒食い、管釣り開幕。冬前荒食い。",
+    winter: "【ディープ・根魚・氷上】\n海：カレイ、カサゴ/アイナメ、寒ブリ。淡水：ワカサギ（氷上穴釣り/ドーム船）。海荒れ多く出船難、防寒対策必須。"
+  },
+  {
+    act: "キャンプ",
+    spring: "【新緑・寒暖差・突風】\nお花見・過ごしやすい気候。朝晩は急激に冷え込む。春一番の突風（ペグ打ち徹底）。",
+    summer: "【水辺・高原・虫対策】\n標高1000m以上の高原が快適。虫対策（アブ/ブヨ）必須。遮光タープ、夕立・熱中症対策。",
+    autumn: "【年間ベストシーズン】\n紅葉、湿度が低く虫激減。焚き火が最も心地よい。10月下旬以降は冬装備が必要。",
+    winter: "【静寂・薪ストーブ・星空】\n虫ゼロ、空気が澄む。薪/石油ストーブ・一酸化炭素警報機。氷点下対応ダウンシュラフ必須。"
+  },
+  {
+    act: "クライミング",
+    spring: "【シーズンイン・快適】\n岩が乾きやすく快適な気候。花粉対策が必要。春先の染み出し（雨水）に注意。",
+    summer: "【オフ期・高山や沢へシフト】\n低地岩場は暑さと手汗でヌメる。高山帯の岩場、沢登り。ジムトレ中心になりやすい。",
+    autumn: "【フリクション最高期】\n年間最高のコンディション。乾燥と冷涼さで岩への吸い付き抜群。高難度ルートアタック期。",
+    winter: "【日当たり岩場・アイス】\n南向きの日だまり岩場がターゲット。アイスクライミング（氷瀑）。指先のかじかみ注意。"
+  },
+  {
+    act: "天体観測 / 星空撮影",
+    spring: "【春の星座・春霞】\nしし座、おとめ座、北斗七星。黄砂や春霞で透明度がやや落ちる。",
+    summer: "【天の川・流星群】\n天の川（銀河中心）、さそり座。ペルセウス座流星群（8月）。夜露・結露対策。",
+    autumn: "【秋の四辺形・すばる】\nアンドロメダ銀河、すばる。過ごしやすい夜温。",
+    winter: "【年間最高の超透明度】\nオリオン座、冬の大三角。水蒸気が少なく圧倒的な星の輝き。極寒防寒対策。"
+  }
+];
+---
+
+<Base
+  title="全18アクティビティ 天候左右要因 & 季節別変動マスターマトリクス"
+  pageTitle={page?.data.title || "全18アクティビティ マスターマトリクス"}
+  description={seo?.description || defaultDescription}
+>
+  <div class="matrix-page-wrap">
+    <div class="matrix-container">
+      <header class="page-head">
+        <a href="/" class="back-link">← Outdoor-Cast ホームへ戻る</a>
+        <span class="head-pill">MASTER METEOROLOGICAL MATRIX</span>
+        <h1>全18アクティビティ網羅<br />天候左右要因 & 季節別変動マスターマトリクス</h1>
+        <p class="head-lead">
+          Outdoor-Castの気象判定エンジンが依拠する、全18種類のアウトドア・スポーツアクティビティの
+          <strong>「天候・環境左右要因と最適／危険判定基準」</strong>および
+          <strong>「四季（春夏秋冬）別のターゲット・コンディション・必携装備」</strong>の完全版マスターテーブルです。
+        </p>
+      </header>
+
+      <!-- SECTION 1 -->
+      <section class="matrix-block" id="factors">
+        <div class="block-title">
+          <span class="block-num">01</span>
+          <div>
+            <h2>全アクティビティ別 天候・環境左右要因マスターテーブル</h2>
+            <p>各アクティビティが「どの気象パラメータに強く依存するか」「どのような条件が最適で、何が危険ラインとなるか」の一覧です。</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="master-table">
+            <thead>
+              <tr>
+                <th style="width: 13%;">カテゴリ</th>
+                <th style="width: 20%;">アクティビティ</th>
+                <th style="width: 20%;">主に左右される気象要因</th>
+                <th style="width: 23%;">最適な気象条件</th>
+                <th style="width: 24%;">危険・中止・悪条件ライン</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matrix1.map((row) => (
+                <tr>
+                  <td><span class="cat-badge">{row.cat}</span></td>
+                  <td><strong>{row.act}</strong></td>
+                  <td class="factors-cell">{row.factors}</td>
+                  <td class="optimal-cell">{row.optimal}</td>
+                  <td class="danger-cell">{row.danger}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="matrix-block" id="seasons">
+        <div class="block-title">
+          <span class="block-num">02</span>
+          <div>
+            <h2>主要アクティビティ別 四季（春・夏・秋・冬）変動マスターテーブル</h2>
+            <p>アクティビティごとの「季節別のターゲット（獲物・目的）」「コンディション」「必要装備の違い」の一覧です。</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="master-table seasons-table">
+            <thead>
+              <tr>
+                <th style="width: 16%;">アクティビティ</th>
+                <th style="width: 21%;">春 (3〜5月)</th>
+                <th style="width: 21%;">夏 (6〜8月)</th>
+                <th style="width: 21%;">秋 (9〜11月)</th>
+                <th style="width: 21%;">冬 (12〜2月)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matrix2.map((row) => (
+                <tr>
+                  <td><strong>{row.act}</strong></td>
+                  <td><div class="season-cell spring">{row.spring}</div></td>
+                  <td><div class="season-cell summer">{row.summer}</div></td>
+                  <td><div class="season-cell autumn">{row.autumn}</div></td>
+                  <td><div class="season-cell winter">{row.winter}</div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: REVERSE HAZARD RULES -->
+      <section class="matrix-block" id="rules">
+        <div class="block-title">
+          <span class="block-num">03</span>
+          <div>
+            <h2>気象要因別の逆引きクリティカル度マトリクス</h2>
+            <p>予報データから「何が崩れたらどのアクティビティを警告すべきか」の判定ルールです。</p>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <div class="rule-trigger">💨 強風 (風速 &gt; 6〜10m/s)</div>
+            <div class="rule-action abort">【即中止 / 航行危険】</div>
+            <p>パラグライダー、熱気球、SUP、ドローン、スノースポーツ（リフト運休・猛吹雪）、テント倒壊</p>
+          </div>
+          <div class="rule-box">
+            <div class="rule-trigger">🌧️ 降雨 / 豪雨</div>
+            <div class="rule-action abort">【即中止 / 滑落・浸水】</div>
+            <p>外岩クライミング（岩質崩壊・滑落）、天体観測（雲量100%）、ドローン、スノースポーツ（雪質破壊）</p>
+          </div>
+          <div class="rule-box red-alert">
+            <div class="rule-trigger">⚡ 雷 / 積乱雲</div>
+            <div class="rule-action lethal">【人命危険・即時待避】</div>
+            <p>ゴルフ（金属クラブ避雷）、登山（稜線逃げ場なし）、釣り（カーボンロッド）、マリン全般</p>
+          </div>
+          <div class="rule-box">
+            <div class="rule-trigger">🌫️ 視界不良 / 霧</div>
+            <div class="rule-action hazard">【重大遭難リスク】</div>
+            <p>スノー（ホワイトアウト・滑落）、登山（ルート消失）、ダイビング（浮上後の母船ロスト）</p>
+          </div>
+          <div class="rule-box">
+            <div class="rule-trigger">🌡️ 急激な気温変化</div>
+            <div class="rule-action thermal">【雪崩・低体温・熱中症】</div>
+            <p>スノースポーツ（雪崩）、登山（稜線風冷え・低体温症）、マラソン（WBGT熱中症）</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-footer-cta">
+        <h3>Outdoor-Cast アプリで実際のリアルタイム判定を体験</h3>
+        <p>全国の気象データをもとに、1時間単位の判定スコアを自動算出しています。</p>
+        <div class="cta-actions">
+          <a href="https://outdoor-cast.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn-app">無料Webアプリを起動する ↗</a>
+          <a href="/" class="btn-home">ホームへ戻る</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .matrix-page-wrap {
+    padding: 60px 0 100px;
+    background: light-dark(#f8fafc, #090d16);
+    color: light-dark(#1e293b, #f1f5f9);
+    font-family: var(--font-body), sans-serif;
+  }
+
+  .matrix-container {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .page-head {
+    margin-bottom: 56px;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #059669;
+    text-decoration: none;
+    margin-bottom: 20px;
+  }
+
+  .head-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: #ecfdf5;
+    color: #059669;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    color: light-dark(#0f172a, #ffffff);
+  }
+
+  .head-lead {
+    font-size: 16px;
+    line-height: 1.8;
+    color: light-dark(#475569, #94a3b8);
+    max-width: 900px;
+    margin: 0;
+  }
+
+  .matrix-block {
+    background: light-dark(#ffffff, #131c2e);
+    border: 1px solid light-dark(#e2e8f0, #1e293b);
+    border-radius: 18px;
+    padding: 36px;
+    margin-bottom: 48px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  }
+
+  .block-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .block-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: #059669;
+    font-family: monospace;
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .block-title h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: light-dark(#0f172a, #ffffff);
+  }
+
+  .block-title p {
+    font-size: 14px;
+    color: light-dark(#64748b, #94a3b8);
+    margin: 0;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid light-dark(#e2e8f0, #334155);
+  }
+
+  .master-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .master-table th {
+    background: light-dark(#f1f5f9, #1e293b);
+    color: light-dark(#334155, #cbd5e1);
+    padding: 14px 16px;
+    font-weight: 750;
+    border-bottom: 2px solid light-dark(#cbd5e1, #475569);
+    white-space: nowrap;
+  }
+
+  .master-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid light-dark(#e2e8f0, #1e293b);
+    vertical-align: top;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .master-table tr:hover {
+    background: light-dark(#f8fafc, #1a253a);
+  }
+
+  .cat-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: light-dark(#e0f2fe, #0369a1);
+    color: light-dark(#0369a1, #e0f2fe);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .optimal-cell {
+    color: light-dark(#065f46, #6ee7b7);
+    background: light-dark(#f0fdf4, #063d2e);
+    border-left: 2px solid #10b981;
+  }
+
+  .danger-cell {
+    color: light-dark(#991b1b, #fca5a5);
+    background: light-dark(#fef2f2, #450a0a);
+    border-left: 2px solid #ef4444;
+  }
+
+  .season-cell {
+    font-size: 12px;
+    padding: 6px;
+    border-radius: 6px;
+  }
+
+  .season-cell.spring { background: light-dark(#fdf2f8, #500724); color: light-dark(#9d174d, #fbcfe8); }
+  .season-cell.summer { background: light-dark(#f0f9ff, #082f49); color: light-dark(#075985, #bae6fd); }
+  .season-cell.autumn { background: light-dark(#fffbeb, #451a03); color: light-dark(#92400e, #fde68a); }
+  .season-cell.winter { background: light-dark(#eef2ff, #1e1b4b); color: light-dark(#3730a3, #c7d2fe); }
+
+  /* RULES */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .rule-box {
+    background: light-dark(#f8fafc, #1e293b);
+    border: 1px solid light-dark(#e2e8f0, #334155);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .rule-box.red-alert {
+    background: light-dark(#fef2f2, #3b0707);
+    border-color: #ef4444;
+  }
+
+  .rule-trigger {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: light-dark(#0f172a, #ffffff);
+  }
+
+  .rule-action {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .rule-action.abort { background: #fee2e2; color: #dc2626; }
+  .rule-action.lethal { background: #dc2626; color: #ffffff; }
+  .rule-action.hazard { background: #fef3c7; color: #d97706; }
+  .rule-action.thermal { background: #e0f2fe; color: #0284c7; }
+
+  .rule-box p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    color: light-dark(#475569, #cbd5e1);
+  }
+
+  .page-footer-cta {
+    text-align: center;
+    background: linear-gradient(135deg, #064e3b 0%, #0369a1 100%);
+    border-radius: 18px;
+    padding: 48px;
+    color: white;
+  }
+
+  .page-footer-cta h3 {
+    font-size: 26px;
+    font-weight: 850;
+    margin: 0 0 8px;
+  }
+
+  .page-footer-cta p {
+    font-size: 15px;
+    color: #e2e8f0;
+    margin: 0 0 24px;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-app {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background: #10b981;
+    color: white !important;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white !important;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+
+  @media (max-width: 768px) {
+    .matrix-block {
+      padding: 20px;
+    }
+  }
+</style>
